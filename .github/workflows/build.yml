@@ -112,8 +112,8 @@ jobs:
           VERSION="${{ steps.version.outputs.version }}"
           TAG="v${VERSION}"
 
-          # 上一个版本 tag 作为更新说明的起点
-          PREV_TAG=$(git tag --sort=-creatordate | grep -vx "$TAG" | head -n1 || true)
+          # 上一个正式版本 tag（只匹配 v*，按语义版本号排序，避免选中 upstream-* 等辅助 tag）
+          PREV_TAG=$(git tag -l 'v*' --sort=-v:refname | grep -vx "$TAG" | head -n1 || true)
 
           # 更新说明 = 两版本之间的提交摘要（按提交时间正序）
           {

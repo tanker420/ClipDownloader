@@ -54,6 +54,7 @@ class DownloadRecordStore private constructor(context: Context) {
     private fun load() {
         try {
             if (!file.exists()) {
+                Log.i(TAG, "没有下载记录文件，从空开始")
                 loaded = true
                 return
             }
@@ -75,9 +76,18 @@ class DownloadRecordStore private constructor(context: Context) {
                     itemSkipped = r.itemSkipped ?: emptyList(),
                     itemErrors = r.itemErrors ?: emptyList(),
                     avatarUrl = r.avatarUrl ?: "",
+                    sizes = r.sizes ?: emptyList(),
+                    // 发布时间是后加的字段：旧记录没有，反序列化为 null
+                    publishTimes = r.publishTimes ?: emptyList(),
+                    itemTitles = r.itemTitles ?: emptyList(),
+                    itemAuthors = r.itemAuthors ?: emptyList(),
+                    itemMediaIds = r.itemMediaIds ?: emptyList(),
+                    itemWorkKeys = r.itemWorkKeys ?: emptyList(),
+                    itemPartNos = r.itemPartNos ?: emptyList(),
                 )
             }
             records.addAll(fixed.sortedByDescending { it.timestamp })
+            Log.i(TAG, "下载记录已加载：${records.size} 条")
         } catch (e: Exception) {
             Log.w(TAG, "读取下载记录失败", e)
             // 原文件备份保留（不覆盖不删除），persist 见 loadFailed 跳过写盘
@@ -103,6 +113,43 @@ class DownloadRecordStore private constructor(context: Context) {
         records.removeAll { it.batchId == batchId }
         persist()
         notifyChanged()
+    }
+
+    /**
+     * 文件被覆盖、删除后同步记录：去掉记录里指向这些文件的条目（见 [DownloadRecord.withoutPaths]），
+     * 条目去光的记录整条移除。记录里没有这些文件时什么都不做。
+     */
+    fun withoutPaths(record: DownloadRecord, paths: Set<String>) {
+        if (record.filePaths.none { it in paths }) return
+        val trimmed = record.withoutPaths(paths)
+        if (trimmed == null) {
+            remove(record.batchId)
+            return
+        }
+        if (trimmed === record) return
+        val index = records.indexOfFirst { it.batchId == record.batchId }
+        if (index < 0) return
+        records[index] = trimmed
+        persist()
+        notifyChanged()
+    }
+
+    /** 迁移存储目录后，批量更新所有下载记录里对应的本地路径 */
+    fun remapPaths(pathMap: Map<String, String>) {
+        if (pathMap.isEmpty()) return
+        var changed = false
+        for (i in records.indices) {
+            val old = records[i]
+            val updated = com.clipdownloader.model.StorageVault.remapRecord(old, pathMap)
+            if (updated !== old) {
+                records[i] = updated
+                changed = true
+            }
+        }
+        if (changed) {
+            persist()
+            notifyChanged()
+        }
     }
 
     fun clear() {

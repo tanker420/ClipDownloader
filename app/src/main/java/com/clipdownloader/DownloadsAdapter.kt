@@ -14,6 +14,8 @@ import com.clipdownloader.databinding.ItemDownloadBinding
 import com.clipdownloader.model.DownloadBatchState
 import com.clipdownloader.model.DownloadRecord
 import com.clipdownloader.model.Platform
+import com.clipdownloader.model.WorkStatus
+import com.clipdownloader.model.PublishTime
 import com.clipdownloader.util.ThumbLoader
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -44,7 +46,9 @@ class DownloadsAdapter(
     /** 主页下载条目：点击缩略图打开下载到的文件夹 */
     private val onOpenFolder: (String) -> Unit,
     /** 强制重新下载（历史记录卡片「重下」按钮，MainActivity 弹覆盖确认） */
-    private val onRedownload: (DownloadRecord) -> Unit = {}
+    private val onRedownload: (DownloadRecord) -> Unit = {},
+    /** 主页下载记录复用：「拉新」按钮直接增量拉取该博主最新作品 */
+    private val onRefreshProfile: (DownloadRecord) -> Unit = {}
 ) : RecyclerView.Adapter<DownloadsAdapter.VH>() {
 
     private val items = mutableListOf<Any>()
@@ -213,7 +217,12 @@ class DownloadsAdapter(
         // 底部行左端作品 ID、右端总大小；进行/失败态维持原有进度/原因显示
         val completed = batch.phase == DownloadBatchState.Phase.COMPLETED
         val counts = if (completed) batchCountsText(batch) else ""
-        val detail = if (completed && batch.workId.isNotBlank()) batch.workId else batchDetailText(batch)
+        // 底部行左端：发布时间说明在前（完态才显示，下载中列表还在逐条追加）、作品 ID 在后
+        val publishText = if (completed) PublishTime.rangeText(batch.itemPublishTimes.toList()) else ""
+        val detail = detailText(
+            publishText,
+            if (completed && batch.workId.isNotBlank()) batch.workId else batchDetailText(batch)
+        )
         val totalSize = if (completed) batch.itemSizes.sum() else 0L
 
         // 关键：整行重绑必须显式设置单/多布局可见性。RecyclerView 复用的
@@ -245,6 +254,7 @@ class DownloadsAdapter(
             bindProgress(b.layoutProgressM, b.progressBarM, b.tvProgressTextM, batch)
             bindGrid(holder, covers, batch.itemPaths.toList(), batch.itemKinds, batch.itemDurations, batch.currentKind ?: "", batch.currentDuration, batch.platform, batchGridSizes(batch), batchCellStates(batch))
             bindAction(b.btnActionM, batch)
+            bindDetailButton(b.btnDetailM, batch.isProfile, completed, b.tvTitleM.text.toString(), batch)
         } else {
             b.tvBadge.text = batch.platform.displayName
             b.tvTime.text = formatTime(batch.startTime)
@@ -286,6 +296,28 @@ class DownloadsAdapter(
                 }
             }
             bindAction(b.btnAction, batch)
+            bindDetailButton(b.btnDetail, batch.isProfile, completed, title, batch)
+        }
+    }
+
+    /** 完态且（多作品 / 有失败）时显示「查看每个作品的状态」 */
+    private fun bindDetailButton(
+        button: com.google.android.material.button.MaterialButton,
+        isProfile: Boolean,
+        completed: Boolean,
+        title: String,
+        batch: DownloadBatchState
+    ) {
+        val summary = if (completed) batchSummaryOf(batch) else null
+        if (summary == null || !showDetailButton(summary)) {
+            button.visibility = View.GONE
+            button.setOnClickListener(null)
+            return
+        }
+        button.visibility = View.VISIBLE
+        val label = if (isProfile) "${batch.title.ifBlank { title }} · 每个作品的状态" else "每个作品的状态"
+        button.setOnClickListener {
+            WorkStatusDialog.show(button.context, summary, label) { path -> onOpenFile(path) }
         }
     }
 
@@ -321,22 +353,61 @@ class DownloadsAdapter(
         }
     }
 
-    /** 完态批量的统计行（与记录卡一致）：成功 N · 已存在 N · 失败 N（为零的项不显示） */
+    /**
+     * 完态批量的统计行。有逐条目作品归属时按**作品**计数（「44 个作品 · 成功 41 · 失败 3」，
+     * 与解析汇总同一个维度）；否则退回按媒体条目计数。
+     */
     private fun batchCountsText(batch: DownloadBatchState): String {
         if (batch.results.isEmpty()) return ""
+        if (batch.itemWorkKeys.size >= batch.results.size) {
+            return WorkStatus.summaryText(batchSummaryOf(batch), includeItems = false)
+        }
         val ok = batch.results.count { it.success && !it.skippedExisting }
         val skipped = batch.results.count { it.skippedExisting }
         val failed = (batch.results.size - ok - skipped).coerceAtLeast(0)
         return buildString {
-            if (ok > 0) append("成功 $ok")
+            if (ok > 0) append("成功 $ok 个文件")
             if (skipped > 0) { if (isNotEmpty()) append(" · "); append("已存在 $skipped") }
             if (failed > 0) { if (isNotEmpty()) append(" · "); append("失败 $failed") }
         }
     }
 
+    /**
+     * 把已完成的批次临时转成一条记录来做作品聚合（批次本身不持久化）。
+     * 下载循环是按条目依次追加这些列表的，完态时长度与 results 一致；这里仍按长度截齐，防御性地避免错位。
+     */
+    private fun batchSummaryOf(batch: DownloadBatchState): WorkStatus.Summary {
+        val n = batch.results.size
+        fun strings(list: List<String>): List<String> = list.take(n).let { if (it.size < n) it + List(n - it.size) { "" } else it }
+        fun bools(list: List<Boolean>): List<Boolean> = list.take(n).let { if (it.size < n) it + List(n - it.size) { false } else it }
+        fun longs(list: List<Long>): List<Long> = list.take(n).let { if (it.size < n) it + List(n - it.size) { 0L } else it }
+        return WorkStatus.summarize(
+            DownloadRecord(
+                batchId = batch.batchId, platform = batch.platform, title = batch.title, success = true,
+                filePaths = strings(batch.itemPaths.toList()),
+                itemCount = n,
+                itemSkipped = bools(batch.itemSkipped.toList()),
+                itemErrors = batch.results.map { it.error },
+                itemTitles = strings(batch.itemTitles.toList()),
+                itemAuthors = strings(batch.itemAuthors.toList()),
+                itemWorkKeys = strings(batch.itemWorkKeys.toList()),
+                itemMediaIds = strings(batch.itemMediaIds.toList()),
+                coverUrls = strings(batch.coverUrls.toList()),
+                publishTimes = longs(batch.itemPublishTimes.toList())
+            )
+        )
+    }
+
+    /** 是否显示「查看每个作品的状态」：一批里有多个作品，或出现了失败的作品 */
+    private fun showDetailButton(summary: WorkStatus.Summary): Boolean =
+        summary.hasDetail && (summary.workCount > 1 || summary.problemWorks > 0)
+
     /** 平台徽章右侧的统计行：成功 N · 已存在 N · 失败 N（为零的项不显示，全零空串） */
     private fun recordCountsText(record: DownloadRecord): String {
         if (!record.success) return ""
+        if (record.itemWorkKeys.isNotEmpty() && record.itemWorkKeys.size >= record.filePaths.size) {
+            return WorkStatus.summaryText(WorkStatus.summarize(record), includeItems = false)
+        }
         val total = record.itemCount
         val skipped = record.skippedCount
         // 成功数用落库的 okCount（不含跳过，含 0——纯跳过就是 0）；
@@ -347,8 +418,10 @@ class DownloadsAdapter(
                 .takeIf { it > 0 }
             ?: if (record.filePath.isNotBlank()) 1 else 0
         val failed = (total - downloaded - skipped).coerceAtLeast(0)
+        // 没有作品归属信息（旧记录）：按文件计数并明确写出单位，避免被读成作品数
+        val unit = if (record.itemWorkKeys.isEmpty()) " 个文件" else ""
         return buildString {
-            if (downloaded > 0) append("成功 $downloaded")
+            if (downloaded > 0) append("成功 $downloaded$unit")
             if (skipped > 0) { if (isNotEmpty()) append(" · "); append("已存在 $skipped") }
             if (failed > 0) { if (isNotEmpty()) append(" · "); append("失败 $failed") }
         }
@@ -356,6 +429,10 @@ class DownloadsAdapter(
 
     /** 底部行左端：作品 ID（无则空，文件名不再混在这里） */
     private fun recordIdText(record: DownloadRecord): String = record.mediaId
+
+    /** 底部行左端文本：发布时间说明在前、作品 ID 在后，以「 · 」相连；任一为空则只留另一个 */
+    private fun detailText(publishText: String, idText: String): String =
+        listOf(publishText, idText).filter { it.isNotBlank() }.joinToString(" · ")
 
     /** 多图格子的逐格状态：跳过=「已存在」、失败=「失败」、成功=「成功」，三态都标 */
     private fun recordCellStates(record: DownloadRecord): List<String> {
@@ -402,15 +479,30 @@ class DownloadsAdapter(
         // 状态行只显示「已完成 / 失败」，数量明细挪到平台徽章右侧统计行
         val status = if (record.success) "已完成" else "失败"
         val counts = recordCountsText(record)
-        // 「重下」按钮：只给保存了原始链接的失败记录（成功/跳过记录用设置开关控制重复下载）
+        // 主页记录显示「拉新」（复用历史主页增量拉取最新作品）；
+        // 普通单作品仅给保存了原始链接的失败记录显示「重下」
+        val canRefreshProfile = record.isProfile &&
+            (!record.shareText.isNullOrBlank() || record.mediaId.isNotBlank())
         val canRedownload = !record.isProfile && !record.shareText.isNullOrBlank() && !record.success
-        b.btnRedownload.visibility = if (canRedownload) View.VISIBLE else View.GONE
-        b.btnRedownload.setOnClickListener { onRedownload(record) }
-        b.btnRedownloadM.visibility = if (canRedownload) View.VISIBLE else View.GONE
-        b.btnRedownloadM.setOnClickListener { onRedownload(record) }
+        val showSecondary = canRefreshProfile || canRedownload
+        val secondaryText = if (canRefreshProfile) "拉新" else "重下"
+        val secondaryClick = View.OnClickListener {
+            if (canRefreshProfile) onRefreshProfile(record) else onRedownload(record)
+        }
+        b.btnRedownload.visibility = if (showSecondary) View.VISIBLE else View.GONE
+        b.btnRedownload.text = secondaryText
+        b.btnRedownload.setOnClickListener(secondaryClick)
+        b.btnRedownloadM.visibility = if (showSecondary) View.VISIBLE else View.GONE
+        b.btnRedownloadM.text = secondaryText
+        b.btnRedownloadM.setOnClickListener(secondaryClick)
 
-        // 底部行：左端作品 ID（失败记录显示错误原因），右端整批总大小（只算本批落盘文件）
-        val detail = if (!record.success) (record.error ?: "下载失败") else recordIdText(record)
+        // 底部行：左端「发布时间 · 作品 ID」（失败记录显示错误原因），右端整批总大小（只算本批落盘文件）
+        // 旧记录没有 publishTimes（Gson 反序列化为 null），回退到首个条目的发布时间
+        @Suppress("UNNECESSARY_SAFE_CALL")
+        val publishTimes = (record.publishTimes ?: emptyList())
+            .ifEmpty { listOf(record.publishTimeMs).filter { it > 0 } }
+        val detail = if (!record.success) (record.error ?: "下载失败")
+        else detailText(PublishTime.rangeText(publishTimes), recordIdText(record))
         val totalSize = record.fileSize
         // 单图缩略图右上角状态角标：跳过=已存在，失败=失败，成功=成功（三态都标）
         val thumbState = when {
@@ -441,9 +533,13 @@ class DownloadsAdapter(
                 listOfNotNull(record.filePath?.takeIf { it.isNotBlank() })
             }
             bindGrid(holder, covers, paths, record.kinds ?: emptyList(), record.durations ?: emptyList(), kind, durMs, record.platform, record.sizes ?: emptyList(), recordCellStates(record))
+            bindRecordDetail(b.btnDetailM, record, title)
         } else {
             b.tvBadge.text = record.platform.displayName
             b.tvTime.text = formatTime(record.timestamp)
+            // 主页批量卡这一行要放「状态 + 作品统计 + 明细/拉新/移除」，时间让位
+            // （底部「发布 日期范围」行已含时间信息）
+            b.tvTime.visibility = if (record.isProfile) View.GONE else View.VISIBLE
             b.tvStatus.text = status
             b.tvCounts.visibility = if (counts.isBlank()) View.GONE else View.VISIBLE
             b.tvCounts.text = counts
@@ -481,6 +577,26 @@ class DownloadsAdapter(
                 } else {
                     b.imgThumb.setOnClickListener(null)
                 }
+            }
+            bindRecordDetail(b.btnDetail, record, title)
+        }
+    }
+
+    private fun bindRecordDetail(
+        button: com.google.android.material.button.MaterialButton,
+        record: DownloadRecord,
+        title: String
+    ) {
+        val summary = WorkStatus.summarize(record)
+        if (!showDetailButton(summary)) {
+            button.visibility = View.GONE
+            button.setOnClickListener(null)
+            return
+        }
+        button.visibility = View.VISIBLE
+        button.setOnClickListener {
+            WorkStatusDialog.show(button.context, summary, "${record.title.ifBlank { title }} · 每个作品的状态") { path ->
+                onOpenFile(path)
             }
         }
     }

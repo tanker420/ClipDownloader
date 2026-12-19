@@ -2,6 +2,7 @@ package com.clipdownloader.download
 
 import com.clipdownloader.model.ParsedMedia
 import com.clipdownloader.model.Platform
+import com.clipdownloader.model.PublishTime
 import com.clipdownloader.util.LogFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -36,8 +37,22 @@ class BilibiliUserParser {
         .cookieJar(okhttp3.JavaNetCookieJar(cookieManager))
         .build()
 
+    /** 本次增量拉新因整页投稿均已下载而提前停止翻页 */
+    var earlyStopped: Boolean = false
+        private set
+
+    /** 分页中途发生错误提前返回 */
+    var truncated: Boolean = false
+        private set
+
     /** maxPages=100：100 页 × 30 = 最多拉 3000 个投稿（作品更多的 UP 仍会截断） */
-    suspend fun listVideos(mid: String, maxPages: Int = 100): UserVideos? = withContext(Dispatchers.IO) {
+    suspend fun listVideos(
+        mid: String,
+        maxPages: Int = 100,
+        isWorkKnown: ((String) -> Boolean)? = null
+    ): UserVideos? = withContext(Dispatchers.IO) {
+        earlyStopped = false
+        truncated = false
         try {
             // 0) 预热：拿 buvid 等 cookie（无 cookie 的 arc/search 请求直接 412）
             warmUpCookie()
@@ -74,31 +89,49 @@ class BilibiliUserParser {
             var total = 0
             var page = 1
             while (page <= maxPages) {
-                val listJson = fetchPage(page) ?: break
+                val listJson = fetchPage(page)
+                if (listJson == null) {
+                    if (all.isNotEmpty()) truncated = true
+                    break
+                }
                 val code = listJson.optInt("code")
                 if (code != 0) {
                     LogFile.w("BilibiliUserParser", "arc/search code=$code ${listJson.optString("message")}")
+                    if (all.isNotEmpty()) truncated = true
                     return@withContext if (all.isEmpty()) null else UserVideos(author, fetchAvatar(mid), total, all)
                 }
                 val data = listJson.optJSONObject("data") ?: break
                 val vlist = data.optJSONObject("list")?.optJSONArray("vlist") ?: break
                 if (vlist.length() == 0) break
+                val pageIds = mutableListOf<String>()
                 for (i in 0 until vlist.length()) {
                     val v = vlist.optJSONObject(i) ?: continue
                     if (author.isBlank()) author = v.optString("author")
+                    val bvid = v.optString("bvid")
+                    if (bvid.isNotBlank()) pageIds.add(bvid)
                     all.add(
                         ParsedMedia(
                             platform = Platform.BILIBILI,
-                            mediaId = v.optString("bvid"),
+                            mediaId = bvid,
                             title = v.optString("title"),
                             author = v.optString("author"),
                             coverUrl = v.optString("pic").takeIf { it.startsWith("http") },
-                            rawShareText = "https://www.bilibili.com/video/${v.optString("bvid")}",
-                            originalUrl = "https://www.bilibili.com/video/${v.optString("bvid")}"
+                            rawShareText = "https://www.bilibili.com/video/$bvid",
+                            originalUrl = "https://www.bilibili.com/video/$bvid",
+                            // 投稿列表每条的 created 是稿件发布时间戳（秒），与视频详情接口的 pubdate 相等
+                            // （ctime 是投稿创建时间，定时发布的稿件两者不同；列表接口不返回 ctime / pubdate）
+                            publishTimeMs = PublishTime.toMillis(v.optLong("created", 0L))
                         )
                     )
                 }
                 total = data.optJSONObject("page")?.optInt("count", all.size) ?: all.size
+                if (isWorkKnown != null &&
+                    com.clipdownloader.model.SavedProfiles.shouldStopAfterPage(pageIds, isWorkKnown)
+                ) {
+                    earlyStopped = true
+                    LogFile.d("BilibiliUserParser", "增量拉新：第 $page 页全部 ${pageIds.size} 个投稿均已下载过，提前停止翻页")
+                    break
+                }
                 if (all.size >= total || vlist.length() < 30) break
                 page++
             }

@@ -146,8 +146,18 @@ object PlatformParser {
         return null
     }
 
+    /** 主页类平台的分享短链域名：作品与主页共用同一批短链域名，需先展开才能判断是不是主页 */
+    private val SHORT_LINK_HOSTS = setOf("v.douyin.com", "v.kuaishou.com", "b23.tv")
+
+    /** 是否为需要先展开才能识别的分享短链 */
+    fun isShortLink(url: String): Boolean {
+        val host = Regex("^https?://([^/?#]+)", RegexOption.IGNORE_CASE).find(url)?.groupValues?.get(1)
+            ?.lowercase() ?: return false
+        return host in SHORT_LINK_HOSTS
+    }
+
     /**
-     * 从分享文本中提取 URL
+     * 从分享文本中提取 URL（只取第一个）。多链接场景请用 [extractUrls]。
      *
      * 兼容以下场景：
      * - 纯链接："https://v.douyin.com/xxx/"
@@ -159,6 +169,22 @@ object PlatformParser {
         val urlPattern = Regex("(https?://[\\w\\-._~:/?#\\[\\]@!$&'()*+,;=%]+)")
         val match = urlPattern.find(text) ?: return null
         return cleanUrl(match.value)
+    }
+
+    /**
+     * 从一段文本里提取**全部** URL，按出现顺序去重（同一链接贴两遍只算一个）。
+     * 用于「主页下载」一次粘贴多个博主链接：换行、空格、逗号分隔的整段分享文案都能拆开。
+     * 每个链接同样剔除结尾的中文 / 全角标点；首尾空白与空行忽略。
+     */
+    fun extractUrls(text: String): List<String> {
+        val urlPattern = Regex("(https?://[\\w\\-._~:/?#\\[\\]@!$&'()*+,;=%]+)")
+        val seen = HashSet<String>()
+        val out = mutableListOf<String>()
+        urlPattern.findAll(text).forEach { m ->
+            val url = cleanUrl(m.value)
+            if (url.length > "https://".length && seen.add(url)) out.add(url)
+        }
+        return out
     }
 
     /**

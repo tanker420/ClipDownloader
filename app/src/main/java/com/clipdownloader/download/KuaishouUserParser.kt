@@ -32,6 +32,14 @@ class KuaishouUserParser {
     var lastError: String = ""
         private set
 
+    /** 本次增量拉新因整页作品均已下载而提前停止翻页 */
+    var earlyStopped: Boolean = false
+        private set
+
+    /** 分页中途发生错误提前返回 */
+    var truncated: Boolean = false
+        private set
+
     private val cookieManager = java.net.CookieManager()
 
     private val client = OkHttpClient.Builder()
@@ -41,8 +49,14 @@ class KuaishouUserParser {
         .cookieJar(okhttp3.JavaNetCookieJar(cookieManager))
         .build()
 
-    suspend fun listVideos(userId: String, maxPages: Int = 20): UserWorks? = withContext(Dispatchers.IO) {
+    suspend fun listVideos(
+        userId: String,
+        maxPages: Int = 20,
+        isWorkKnown: ((String) -> Boolean)? = null
+    ): UserWorks? = withContext(Dispatchers.IO) {
         lastError = ""
+        earlyStopped = false
+        truncated = false
         try {
             // 先访问 profile 页种 kpf/kpn 等 cookie（无 cookie 的 GraphQL 会被拒），
             // 顺手从页面里提取博主头像（og:image / headerUrls）
@@ -100,6 +114,7 @@ class KuaishouUserParser {
                     null
                 } ?: run {
                     // 分页中途失败不丢已取数据（与 result!=1 的风控分支行为一致）
+                    if (works.isNotEmpty()) truncated = true
                     LogFile.w(TAG, "第 $page 页请求失败，返回已取 ${works.size} 个作品")
                     return@withContext if (works.isEmpty()) null
                     else UserWorks(author.ifBlank { userId }, avatar, works.size, works)
@@ -114,6 +129,7 @@ class KuaishouUserParser {
                         setDid()
                         continue
                     }
+                    if (works.isNotEmpty()) truncated = true
                     return@withContext if (works.isEmpty()) null else UserWorks(author.ifBlank { userId }, avatar, works.size, works)
                 }
                 val result = list.optInt("result", -1)
@@ -121,15 +137,18 @@ class KuaishouUserParser {
                     lastError = if (result == 400002) "触发快手验证码风控，请稍后重试或更换网络"
                     else "GraphQL result=$result"
                     LogFile.w(TAG, "GraphQL result=$result（400002=触发验证码/风控）")
+                    if (works.isNotEmpty()) truncated = true
                     return@withContext if (works.isEmpty()) null else UserWorks(author.ifBlank { userId }, avatar, works.size, works)
                 }
                 val feeds = list.optJSONArray("feeds") ?: break
                 if (feeds.length() == 0) break
+                val pageIds = mutableListOf<String>()
                 for (i in 0 until feeds.length()) {
                     val feed = feeds.optJSONObject(i) ?: continue
                     val photo = feed.optJSONObject("photo") ?: continue
                     val id = photo.optString("id")
                     if (id.isBlank()) continue
+                    pageIds.add(id)
                     var dur = photo.optLong("duration", 0L)
                     if (dur in 1..999) dur *= 1000 // 秒值归一成毫秒
                     val cover = photo.optJSONObject("coverUrl")?.optJSONArray("urls")?.optString(0)?.ifBlank { null }
@@ -147,6 +166,13 @@ class KuaishouUserParser {
                             originalUrl = "https://www.kuaishou.com/short-video/$id"
                         )
                     )
+                }
+                if (isWorkKnown != null &&
+                    com.clipdownloader.model.SavedProfiles.shouldStopAfterPage(pageIds, isWorkKnown)
+                ) {
+                    earlyStopped = true
+                    LogFile.d(TAG, "增量拉新：第 $page 页全部 ${pageIds.size} 个作品均已下载过，提前停止翻页")
+                    break
                 }
                 pcursor = list.optString("pcursor", "no_more")
                 if (pcursor.isBlank() || pcursor == "no_more") break

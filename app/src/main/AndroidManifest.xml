@@ -9,6 +9,13 @@
     <!-- 下载完成通知 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- 后台补齐评论：常驻通知的前台服务，退到后台 / 熄屏后接着补 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 让用户把本应用加进「不受电池优化影响」：熄屏久了系统会断掉后台联网 -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
     <!-- 各厂商相册/文件管理器包名可见性（Android 11+ 软件包过滤，
          用于「优先相册打开视频」与「点击头像跳转文件夹」） -->
     <queries>
@@ -43,7 +50,7 @@
 
     <application
         android:name=".App"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -86,6 +93,24 @@
             </intent-filter>
         </activity>
 
+        <!-- 作品详情：作品库里点开一个作品，看它下面的全部文件 -->
+        <activity
+            android:name=".WorkDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 应用锁界面：生物识别 / 数字密码解锁与设置 -->
+        <activity
+            android:name=".LockActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <!-- 应用内隐私媒体查看器：看图 / 播视频不经外部相册或播放器 -->
+        <activity
+            android:name=".MediaViewerActivity"
+            android:exported="false" />
+
         <!-- 下载完成通知点击 -->
         <activity
             android:name=".DownloadResultActivity"
@@ -102,6 +127,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- 后台补齐评论的前台服务（常驻通知，补完即停） -->
+        <service
+            android:name=".download.CommentBackfillService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
     </application>
 

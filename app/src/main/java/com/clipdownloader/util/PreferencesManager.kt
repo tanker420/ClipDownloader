@@ -2,6 +2,7 @@ package com.clipdownloader.util
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.clipdownloader.model.CommentGuard
 
 class PreferencesManager(context: Context) {
 
@@ -19,6 +20,84 @@ class PreferencesManager(context: Context) {
 
     fun setPlatformFoldersEnabled(enabled: Boolean) {
         prefs.edit().putBoolean("platform_folder_enabled", enabled).apply()
+    }
+
+    // === 图集背景音乐（默认关）：关=没有逐项勾选的下载入口不下载音乐条目，首页勾选列表里默认不勾 ===
+    fun isSaveBgm(): Boolean = prefs.getBoolean("save_bgm", false)
+
+    fun setSaveBgm(enabled: Boolean) {
+        prefs.edit().putBoolean("save_bgm", enabled).apply()
+    }
+
+    // === 作品评论保存（抖音）：默认开，按防风控策略自动拉取单作品/小批量评论、回复与配图 ===
+    fun isSaveComments(): Boolean = prefs.getBoolean("save_comments", true)
+
+    fun setSaveComments(enabled: Boolean) {
+        prefs.edit().putBoolean("save_comments", enabled).apply()
+    }
+
+    /**
+     * 单个作品评论抓取上限：[com.clipdownloader.model.CommentGuard.LIMIT_ALL]（0）= 全部，抖音给多少存多少（默认）；
+     * 也可以选 50 / 100 / 300 / 1000 条主评（配套的展开楼数、每楼回复数见 [com.clipdownloader.model.CommentGuard]）。
+     *
+     * 旧版本的默认值是 100 条。从旧版本升上来时，如果还是 100（没改过，或者当时选的就是 100），
+     * 第一次读取时迁移成「全部」；想要 100 的可以在设置里再选回去。
+     */
+    fun getCommentLimit(): Int {
+        if (!prefs.getBoolean("comment_limit_migrated", false)) {
+            val legacyIsDefault = prefs.contains("comment_limit") &&
+                runCatching { prefs.getInt("comment_limit", 0) == 100 }.getOrDefault(false)
+            prefs.edit()
+                .putBoolean("comment_limit_migrated", true)
+                .apply()
+            if (legacyIsDefault) prefs.edit().putInt("comment_limit", CommentGuard.LIMIT_ALL).apply()
+        }
+        val v = prefs.getInt("comment_limit", CommentGuard.LIMIT_ALL)
+        return if (v == CommentGuard.LIMIT_ALL) CommentGuard.LIMIT_ALL else v.coerceIn(20, 2000)
+    }
+
+    fun setCommentLimit(limit: Int) {
+        prefs.edit()
+            .putInt("comment_limit", if (limit == CommentGuard.LIMIT_ALL) 0 else limit.coerceIn(20, 2000))
+            .putBoolean("comment_limit_migrated", true)
+            .apply()
+    }
+
+    /**
+     * 后台自动补齐评论（默认开）：下载完成后，把所有还没有评论的抖音作品排队，在 App 前台慢速补齐，
+     * 不再需要一个个点开作品拉评论。
+     * 旧版本把「主页批量自动抓评上限」设成 0（仅单作品）的用户是明确不要批量抓评，升级后保持关闭。
+     */
+    fun isCommentBackfillEnabled(): Boolean {
+        if (prefs.contains("comment_backfill_enabled")) return prefs.getBoolean("comment_backfill_enabled", true)
+        return prefs.getInt("comment_batch_limit", 5) != 0
+    }
+
+    fun setCommentBackfillEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("comment_backfill_enabled", enabled).apply()
+    }
+
+    /** 用户按了「暂停」：后台补齐先停着，作品库顶部可以继续 */
+    fun isCommentBackfillPaused(): Boolean = prefs.getBoolean("comment_backfill_paused", false)
+
+    fun setCommentBackfillPaused(paused: Boolean) {
+        prefs.edit().putBoolean("comment_backfill_paused", paused).apply()
+    }
+
+    /** 某个作品后台补齐连续没有进展的次数（到 [com.clipdownloader.model.CommentBackfillPlan.MAX_ATTEMPTS] 就不再自动补） */
+    fun getCommentFailCount(workToken: String): Int = prefs.getInt("comment_fail_$workToken", 0)
+
+    fun setCommentFailCount(workToken: String, count: Int) {
+        val key = "comment_fail_$workToken"
+        if (count <= 0) prefs.edit().remove(key).apply()
+        else prefs.edit().putInt(key, count).apply()
+    }
+
+    /** 上一次向抖音评论接口发请求的时刻（系统时间毫秒）：进程重启后也要和它隔够防风控间隔 */
+    fun getCommentLastRequestAt(): Long = prefs.getLong("comment_last_request_at", 0L)
+
+    fun setCommentLastRequestAt(atMs: Long) {
+        prefs.edit().putLong("comment_last_request_at", atMs).apply()
     }
 
     // === 解析模式：本地解析（开）/ 云端解析（关，云端失败不回落本地） ===
@@ -198,8 +277,8 @@ class PreferencesManager(context: Context) {
     fun addBloggerDone(ids: Collection<String>) {
         val set = LinkedHashSet(getBloggerDone())
         set.addAll(ids)
-        // 上限 2000，超出裁掉最早的
-        val trimmed = if (set.size > 2000) set.drop(set.size - 2000).toSet() else set
+        // 上限 10000（支持常追多博主增量拉新），超出裁掉最早的
+        val trimmed = if (set.size > 10000) set.drop(set.size - 10000).toSet() else set
         prefs.edit().putStringSet("blogger_done", trimmed).apply()
     }
 
@@ -208,12 +287,86 @@ class PreferencesManager(context: Context) {
     }
 
     // === 保存路径 ===
-    fun getSavePath(): String =
+    /** 公共保存目录（导出备份或「公共目录」存储模式时使用） */
+    fun getPublicSavePath(): String =
         prefs.getString("save_path", "/storage/emulated/0/Download/ClipDownloader")!!
 
-    fun setSavePath(path: String) {
+    fun setPublicSavePath(path: String) {
         prefs.edit().putString("save_path", path).apply()
     }
+
+    /**
+     * 是否使用应用私有空间（默认 true）：作品、评论与配图落到 `filesDir/vault`，
+     * 系统相册 / 文件管理器 / USB / 其他 App 均不可见；关闭则回落到公共 `Download/ClipDownloader`。
+     */
+    fun isPrivateVaultEnabled(): Boolean = prefs.getBoolean("private_vault", true)
+
+    fun setPrivateVaultEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("private_vault", enabled).apply()
+    }
+
+    /** 应用私有空间的根目录（`filesDir/vault`） */
+    fun privateVaultDir(context: Context): java.io.File =
+        java.io.File(context.applicationContext.filesDir, "vault")
+
+    // === 应用锁 ===
+    fun isAppLockEnabled(): Boolean = prefs.getBoolean("app_lock_enabled", false)
+
+    fun setAppLockEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("app_lock_enabled", enabled).apply()
+    }
+
+    fun isBiometricUnlockEnabled(): Boolean = prefs.getBoolean("app_lock_biometric", true)
+
+    fun setBiometricUnlockEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("app_lock_biometric", enabled).apply()
+    }
+
+    /** 防截屏 / 隐藏最近任务预览（默认 true） */
+    fun isScreenSecureEnabled(): Boolean = prefs.getBoolean("screen_secure", true)
+
+    fun setScreenSecureEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("screen_secure", enabled).apply()
+    }
+
+    fun saveAppLockPin(salt: String, hash: String, length: Int) {
+        prefs.edit()
+            .putString("app_lock_salt", salt)
+            .putString("app_lock_hash", hash)
+            .putInt("app_lock_pin_len", length)
+            .apply()
+    }
+
+    fun getAppLockSalt(): String = prefs.getString("app_lock_salt", "") ?: ""
+
+    fun getAppLockHash(): String = prefs.getString("app_lock_hash", "") ?: ""
+
+    fun getAppLockPinLength(): Int = prefs.getInt("app_lock_pin_len", 0)
+
+    fun clearAppLockPin() {
+        prefs.edit()
+            .remove("app_lock_salt")
+            .remove("app_lock_hash")
+            .remove("app_lock_pin_len")
+            .apply()
+    }
+
+    // === 通知隐私：锁屏 / 通知栏不显示作品标题与文案 ===
+    fun isNotificationPrivate(): Boolean = prefs.getBoolean("notification_private", true)
+
+    fun setNotificationPrivate(enabled: Boolean) {
+        prefs.edit().putBoolean("notification_private", enabled).apply()
+    }
+
+    /**
+     * 当前生效的保存根目录：私有空间（默认）或公共目录（由 [isPrivateVaultEnabled] 决定）。
+     * **注意**：下载落盘、作品库归并、本地去重扫描与评论归档都以它为准。
+     */
+    fun getSavePath(context: Context): String =
+        if (isPrivateVaultEnabled()) privateVaultDir(context).absolutePath else getPublicSavePath()
+
+    /** 兼容旧调用：无 Context 时按公共目录返回（仅用于展示与迁移源判断） */
+    fun getSavePath(): String = getPublicSavePath()
 
     // === 下载设置 ===
     fun isWifiOnly(): Boolean = prefs.getBoolean("wifi_only", false)

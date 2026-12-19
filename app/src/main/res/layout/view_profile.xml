@@ -47,7 +47,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="粘贴博主主页链接（支持 B站 / 抖音 / 快手的主页地址或分享短链），解析后选择画质批量下载全部作品"
+                        android:text="粘贴博主主页链接（支持 B站 / 抖音 / 快手的主页地址或分享短链；可一次粘贴多个链接，逐个解析），解析后选择画质批量下载全部作品"
                         android:textSize="13sp"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:layout_marginTop="4dp"
@@ -125,6 +125,19 @@
                             android:insetBottom="0dp" />
 
                     </LinearLayout>
+
+                    <!-- 抖音登录入口：游客只能拿到博主的最新作品，登录后才能获取全部 -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_douyin_login"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start"
+                        android:layout_marginTop="4dp"
+                        android:text="登录抖音（获取全部作品）"
+                        android:textSize="13sp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp" />
 
                     <!-- 解析状态（通道尝试 + 解析进度计数） -->
                     <TextView
@@ -207,6 +220,74 @@
                             android:textColor="?attr/colorPrimary" />
 
                     </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 已下载的博主：支持单博主一键「拉新」与顶部「全部拉新」（增量跳过已下载，只下新作品） -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_saved_profiles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="1dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/tv_saved_profiles_title"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="已下载的博主"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="?attr/colorOnSurface" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_refresh_all_profiles"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="12dp"
+                            android:text="全部拉新"
+                            android:textSize="12sp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_batch_refresh_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textSize="12sp"
+                        android:textColor="?attr/colorPrimary"
+                        android:visibility="gone" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recycler_saved_profiles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:overScrollMode="never"
+                        android:nestedScrollingEnabled="false" />
 
                 </LinearLayout>
 
