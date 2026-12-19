@@ -9,7 +9,7 @@
     android:orientation="vertical"
     android:background="?android:attr/colorBackground">
 
-    <com.google.android.material.appbar.MaterialToolbar
+    <com.clipdownloader.ui.glass.LiquidGlassToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
@@ -32,7 +32,7 @@
             android:paddingBottom="24dp">
 
             <!-- 作品信息 -->
-            <com.google.android.material.card.MaterialCardView
+            <com.clipdownloader.ui.glass.LiquidGlassCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="16dp"
@@ -106,7 +106,7 @@
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
             <!-- 双 Tab 切换：文件 / 评论 -->
             <com.google.android.material.button.MaterialButtonToggleGroup
@@ -179,7 +179,7 @@
                 android:visibility="gone">
 
                 <!-- 工具条：排序 / 仅看作者 / 拉取更新 / 分享 + 离线搜索 + 状态 -->
-                <com.google.android.material.card.MaterialCardView
+                <com.clipdownloader.ui.glass.LiquidGlassCardView
                     android:id="@+id/card_comment_toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -292,7 +292,7 @@
 
                     </LinearLayout>
 
-                </com.google.android.material.card.MaterialCardView>
+                </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
                 <!-- 评论列表 -->
                 <androidx.recyclerview.widget.RecyclerView

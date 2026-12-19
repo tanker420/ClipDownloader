@@ -19,11 +19,12 @@
         android:background="?attr/selectableItemBackground"
         android:paddingVertical="4dp">
 
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="40dp"
             android:layout_height="40dp"
             app:cardCornerRadius="20dp"
-            app:cardElevation="0dp">
+            app:cardElevation="0dp"
+            app:lgBackdrop="false">
 
             <ImageView
                 android:id="@+id/img_author_avatar"
@@ -33,7 +34,7 @@
                 android:src="@mipmap/ic_launcher"
                 android:contentDescription="博主头像" />
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <LinearLayout
             android:layout_width="0dp"

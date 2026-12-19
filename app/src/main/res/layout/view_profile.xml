@@ -24,7 +24,7 @@
             android:paddingBottom="12dp">
 
             <!-- 粘贴解析卡片 -->
-            <com.google.android.material.card.MaterialCardView
+            <com.clipdownloader.ui.glass.LiquidGlassCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="20dp"
@@ -153,10 +153,10 @@
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
             <!-- 解析汇总：共N个作品 · 解析成功M · 总大小 + 画质滑块 -->
-            <com.google.android.material.card.MaterialCardView
+            <com.clipdownloader.ui.glass.LiquidGlassCardView
                 android:id="@+id/card_profile_result"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -223,10 +223,10 @@
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
             <!-- 已下载的博主：支持单博主一键「拉新」与顶部「全部拉新」（增量跳过已下载，只下新作品） -->
-            <com.google.android.material.card.MaterialCardView
+            <com.clipdownloader.ui.glass.LiquidGlassCardView
                 android:id="@+id/card_saved_profiles"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -291,10 +291,10 @@
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
             <!-- 统计条 -->
-            <com.google.android.material.card.MaterialCardView
+            <com.clipdownloader.ui.glass.LiquidGlassCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -340,7 +340,7 @@
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
             <!-- 下载列表（随整页滚动）；空态给最小高度保持视觉居中 -->
             <FrameLayout

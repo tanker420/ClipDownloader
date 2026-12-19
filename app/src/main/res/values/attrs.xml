@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 液态玻璃组件自定义属性；不设置时使用各组件的默认值 -->
+    <declare-styleable name="LiquidGlassView">
+        <!-- 圆角半径，覆盖组件默认值 -->
+        <attr name="lgCornerRadius" format="dimension" />
+        <!-- 染色不透明度 0~1，越大越不透明、文字越清晰 -->
+        <attr name="lgTintAlpha" format="float" />
+        <!-- 背景模糊半径；低端机/低版本会自动降级，不生效 -->
+        <attr name="lgBlurRadius" format="dimension" />
+        <!-- 是否开启边缘色散 fringe（液态玻璃关键特征） -->
+        <attr name="lgFringe" format="boolean" />
+        <!-- 是否采样页面背景做真实模糊；滚动列表 item 建议设为 false -->
+        <attr name="lgBackdrop" format="boolean" />
+    </declare-styleable>
+</resources>

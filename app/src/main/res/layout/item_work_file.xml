@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 作品详情里的一个文件：正方形缩略图 + 类型 / 时长 / 大小角标 + 说明（视频 / 图片 1 / 封面…） -->
-<com.google.android.material.card.MaterialCardView
+<com.clipdownloader.ui.glass.LiquidGlassCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -11,7 +11,8 @@
     app:cardCornerRadius="14dp"
     app:cardElevation="0dp"
     app:strokeWidth="1dp"
-    app:strokeColor="?attr/colorSurfaceVariant">
+    app:strokeColor="?attr/colorSurfaceVariant"
+    app:lgBackdrop="false">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -89,4 +90,4 @@
 
     </LinearLayout>
 
-</com.google.android.material.card.MaterialCardView>
+</com.clipdownloader.ui.glass.LiquidGlassCardView>

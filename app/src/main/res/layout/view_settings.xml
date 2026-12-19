@@ -22,7 +22,7 @@
             android:layout_marginStart="4dp"
             android:layout_marginBottom="8dp" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
@@ -249,7 +249,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 隐私与安全分区 -->
         <TextView
@@ -262,7 +262,7 @@
             android:layout_marginStart="4dp"
             android:layout_marginBottom="8dp" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
@@ -592,7 +592,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 权限管理分区 -->
         <TextView
@@ -605,7 +605,7 @@
             android:layout_marginStart="4dp"
             android:layout_marginBottom="8dp" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
@@ -712,7 +712,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 国内平台解析分区 -->
         <TextView
@@ -725,7 +725,7 @@
             android:layout_marginStart="4dp"
             android:layout_marginBottom="8dp" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
@@ -787,10 +787,10 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 云解析通道统一管理（国内/国外共用一份通道，按平台勾选适用范围） -->
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
@@ -839,7 +839,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 国外平台解析分区（常驻） -->
         <TextView
@@ -852,7 +852,7 @@
             android:layout_marginStart="4dp"
             android:layout_marginBottom="8dp" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
@@ -874,7 +874,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 平台文件夹分区 -->
         <TextView
@@ -887,7 +887,7 @@
             android:layout_marginStart="4dp"
             android:layout_marginBottom="8dp" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="16dp"
@@ -1145,7 +1145,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 日志分区 -->
         <TextView
@@ -1159,7 +1159,7 @@
             android:layout_marginTop="16dp"
             android:layout_marginBottom="8dp" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="16dp"
@@ -1229,7 +1229,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 版本信息（代码里按构建版本号动态填充） -->
         <TextView

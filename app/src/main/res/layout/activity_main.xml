@@ -6,17 +6,28 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground">
 
+    <!-- 液态玻璃的背景采样源：浅色/深色主题底色 + 柔和品牌色光斑（静态绘制，无动画开销） -->
+    <com.clipdownloader.ui.glass.LiquidGlassBackgroundView
+        android:id="@+id/liquid_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fitsSystemWindows="true">
+        android:background="@android:color/transparent"
+        android:elevation="0dp"
+        android:fitsSystemWindows="true"
+        android:stateListAnimator="@null"
+        app:liftOnScroll="false">
 
-        <com.google.android.material.appbar.MaterialToolbar
+        <com.clipdownloader.ui.glass.LiquidGlassToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title="剪贴板下载器"
             app:titleTextColor="?attr/colorOnSurface"
+            app:lgTintAlpha="0.58"
             style="@style/Widget.Material3.Toolbar.Surface" />
 
     </com.google.android.material.appbar.AppBarLayout>
@@ -26,7 +37,7 @@
         android:id="@+id/content_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:paddingBottom="88dp"
+        android:paddingBottom="100dp"
         android:clipToPadding="false"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
@@ -71,12 +82,17 @@
 
     </FrameLayout>
 
-    <!-- 底部导航栏 -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
+    <!-- 底部导航栏：悬浮液态玻璃胶囊 -->
+    <com.clipdownloader.ui.glass.LiquidGlassBottomNavView
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="10dp"
+        app:lgCornerRadius="28dp"
+        app:lgTintAlpha="0.58"
         app:menu="@menu/menu_bottom_nav"
         app:labelVisibilityMode="labeled"
         style="@style/Widget.Material3.BottomNavigationView" />
