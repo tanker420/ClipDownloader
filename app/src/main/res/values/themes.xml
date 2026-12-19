@@ -167,7 +167,7 @@
     </style>
 
     <!-- COUI 卡片：24dp 圆角（供新增布局统一使用） -->
-    <style name="Widget.ClipDownloader.CouCard">
+    <style name="Widget.ClipDownloader.CouCard" parent="">
         <item name="cardCornerRadius">24dp</item>
         <item name="cardElevation">0dp</item>
         <item name="strokeWidth">0dp</item>
