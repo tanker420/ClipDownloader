@@ -15,9 +15,11 @@
         <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="12dp"
-            android:layout_marginBottom="2dp"
-            app:cardCornerRadius="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="1dp">
 
             <LinearLayout
@@ -123,10 +125,10 @@
                     android:layout_marginTop="8dp"
                     android:hint="搜索博主名或作品文案"
                     app:endIconMode="clear_text"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusBottomEnd="12dp">
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusBottomEnd="16dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edit_library_search"

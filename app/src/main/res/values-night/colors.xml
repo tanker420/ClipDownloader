@@ -1,16 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#8AB4F8</color>
-    <color name="primary_light">#8AB4F8</color>
-    <color name="primary_dark">#1565C0</color>
-    <color name="on_primary">#000000</color>
-    <color name="secondary">#80CBC4</color>
-    <color name="on_secondary">#000000</color>
-    <color name="background">#121212</color>
-    <color name="surface">#1E1E1E</color>
-    <color name="on_background">#E0E0E0</color>
-    <color name="on_surface">#E0E0E0</color>
-    <color name="on_surface_variant">#AAAAAA</color>
-    <color name="error">#CF6679</color>
-    <color name="notification_bg">#1565C0</color>
+    <color name="primary">#B4C5FF</color>
+    <color name="primary_variant">#8AA2FF</color>
+    <color name="on_primary">#102050</color>
+    <color name="primary_container">#2C3E7E</color>
+    <color name="on_primary_container">#DCE4FF</color>
+    <color name="secondary">#BAC3FF</color>
+    <color name="on_secondary">#202A56</color>
+    <color name="secondary_container">#333E72</color>
+    <color name="on_secondary_container">#DCE1FF</color>
+    <color name="background">#0F1017</color>
+    <color name="surface">#1A1B23</color>
+    <color name="surface_variant">#23242E</color>
+    <color name="on_background">#E7E7EE</color>
+    <color name="on_surface">#E7E7EE</color>
+    <color name="on_surface_variant">#A2A4B0</color>
+    <color name="outline">#8E909C</color>
+    <color name="outline_variant">#2C2E3A</color>
+    <color name="error">#FFB4AB</color>
+    <color name="on_error">#690005</color>
+    <color name="notification_bg">#5B7CFF</color>
+    <color name="coui_card">#1A1B23</color>
+    <color name="coui_bar">#17181F</color>
+    <!-- Mint #18A77B -->
+    <color name="accent_mint_primary">#67C5A8</color>
+    <color name="accent_mint_on_primary">#10131A</color>
+    <color name="accent_mint_container">#0F4638</color>
+    <color name="accent_mint_on_container">#80CFB6</color>
+    <!-- Sky #0EA5E9 -->
+    <color name="accent_sky_primary">#60C4F0</color>
+    <color name="accent_sky_on_primary">#10131A</color>
+    <color name="accent_sky_container">#0C4562</color>
+    <color name="accent_sky_on_container">#7ACEF3</color>
+    <!-- Violet #8B5CF6 -->
+    <color name="accent_violet_primary">#B293F9</color>
+    <color name="accent_violet_on_primary">#10131A</color>
+    <color name="accent_violet_container">#3B2967</color>
+    <color name="accent_violet_on_container">#BFA5FA</color>
+    <!-- Rose #E85D9E -->
+    <color name="accent_rose_primary">#F094BF</color>
+    <color name="accent_rose_on_primary">#10131A</color>
+    <color name="accent_rose_container">#5E2A45</color>
+    <color name="accent_rose_on_container">#F2A6CA</color>
+    <!-- Orange #F97316 -->
+    <color name="accent_orange_primary">#FBA365</color>
+    <color name="accent_orange_on_primary">#10131A</color>
+    <color name="accent_orange_container">#653212</color>
+    <color name="accent_orange_on_container">#FCB27F</color>
+    <!-- Red #E5484D -->
+    <color name="accent_red_primary">#EE868A</color>
+    <color name="accent_red_on_primary">#10131A</color>
+    <color name="accent_red_container">#5D2227</color>
+    <color name="accent_red_on_container">#F19A9D</color>
 </resources>

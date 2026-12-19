@@ -1,6 +1,6 @@
 # ClipDownloader — 剪贴板下载器
 
-> **更新说明**：本版本（v1.4.1）源码更新来自 [chen-rl/ClipDownloader](https://github.com/chen-rl/ClipDownloader) 项目。
+> **更新说明**：本版本（v1.5.0）源码更新来自 [chen-rl/ClipDownloader](https://github.com/chen-rl/ClipDownloader) 项目，并参考 [HSSkyBoy/AppMarket](https://github.com/HSSkyBoy/AppMarket) 完成 COUI（ColorOS 17）风格 UI 改造与外观主题设置。
 
 安卓原生 App（Kotlin）。粘贴或分享抖音/快手/B站/小红书/微博/YouTube/TikTok/Instagram/Twitter-X/Facebook/Pinterest 等平台的链接，解析后选择画质批量下载视频/图片，并支持按平台分文件夹、博主主页批量下载、实况图（动图）保存。
 
@@ -197,7 +197,7 @@ APK 文件名固定为 `ClipDownloader_v{versionName}.apk`。若走命令行构�
 push 到 `main` 或发起 PR 时触发，跑一次 `assembleDebug` 确认能编译通过。目的是把编译错误拦在打 tag 之前。同一分支连续推送会取消上一次仍在跑的校验（`cancel-in-progress: true`）。
 
 **`.github/workflows/build.yml` — 发版**
-打 tag（形如 `v1.4.1`）触发：校验 tag 与 `app/build.gradle` 的 `versionName` 一致 → 构建 Release APK → 上传产物 → 备份版本分支 `v{版本号}` → 创建/更新 Release，更新说明自动取上一版本以来的提交摘要。同一 tag 的重复发版会**串行排队**而非并发，避免 force push 版本分支互相覆盖。
+打 tag（形如 `v1.5.0`）触发：校验 tag 与 `app/build.gradle` 的 `versionName` 一致 → 构建 Release APK → 上传产物 → 备份版本分支 `v{版本号}` → 创建/更新 Release，更新说明自动取上一版本以来的提交摘要。同一 tag 的重复发版会**串行排队**而非并发，避免 force push 版本分支互相覆盖。
 
 > 发布前记得同步递增 `app/build.gradle` 里的 `versionName` 和 `versionCode`，否则工作流会因 tag 不一致而失败。
 

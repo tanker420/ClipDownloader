@@ -7,7 +7,7 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     android:gravity="center_horizontal"
-    android:background="?android:attr/colorBackground"
+    android:background="@drawable/bg_coui_page"
     android:paddingHorizontal="28dp"
     android:paddingVertical="32dp">
 

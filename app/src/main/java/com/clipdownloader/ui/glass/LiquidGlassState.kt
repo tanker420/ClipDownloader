@@ -43,20 +43,24 @@ class LiquidGlassState private constructor(root: View) {
     var generation: Int = 0
         private set
 
-    private val glassViews = ArrayList<WeakReference<View>>()
+    private class Entry(val view: WeakReference<View>, var needsBackdrop: Boolean)
+
+    private val glassViews = ArrayList<Entry>()
     private var dirty = true
     private var lastCaptureAt = 0L
     private var captureScheduled = false
     private var captureFailed = false
 
     init {
-        val am = root.context.applicationContext
-            .getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+        val appContext = root.context.applicationContext
+        val am = appContext.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
         val lowRam = am?.isLowRamDevice == true
+        // 对应 AppMarket「材质模糊」设置：关闭后不采集背景快照，全部玻璃组件走半透明蒙层
+        val blurEnabled = com.clipdownloader.util.PreferencesManager(appContext).isUiBlurEnabled()
 
-        // 低端设备或低版本系统统一降级为半透明蒙层，防止 AGSL/RenderEffect 崩溃或掉帧
-        backdropSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !lowRam
-        agslSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !lowRam
+        // 低端设备、低版本系统或用户关闭模糊时统一降级，防止 RenderEffect 崩溃或掉帧
+        backdropSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !lowRam && blurEnabled
+        agslSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !lowRam && blurEnabled
 
         val vto = root.viewTreeObserver
         vto.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
@@ -75,29 +79,34 @@ class LiquidGlassState private constructor(root: View) {
     /** 真实背景采样当前是否可用（系统支持且未发生截取异常） */
     fun isBackdropAvailable(): Boolean = backdropSupported && !captureFailed
 
-    fun register(view: View) {
-        glassViews.removeAll { it.get() == null }
-        if (glassViews.none { it.get() === view }) {
-            glassViews.add(WeakReference(view))
+    fun register(view: View, needsBackdrop: Boolean) {
+        glassViews.removeAll { it.view.get() == null }
+        val existing = glassViews.firstOrNull { it.view.get() === view }
+        if (existing != null) {
+            existing.needsBackdrop = needsBackdrop
+        } else {
+            glassViews.add(Entry(WeakReference(view), needsBackdrop))
         }
         invalidate()
     }
 
     fun unregister(view: View) {
-        glassViews.removeAll { it.get() == null || it.get() === view }
+        glassViews.removeAll { it.view.get() == null || it.view.get() === view }
         invalidate()
     }
 
     /** 标记快照需要更新（滚动 / 布局变化 / 切换页签后触发） */
     fun invalidate() {
         dirty = true
+        // 模糊关闭 / 低端降级 / 页面没有需要采样背景的玻璃组件时，不额外触发根视图重绘
+        if (!backdropSupported || captureFailed || !hasVisibleGlass()) return
         val root = rootRef.get() ?: return
         if (root.isAttachedToWindow) root.invalidate()
     }
 
     private fun hasVisibleGlass(): Boolean {
-        glassViews.removeAll { it.get() == null }
-        return glassViews.any { it.get()?.isShown == true }
+        glassViews.removeAll { it.view.get() == null }
+        return glassViews.any { it.needsBackdrop && it.view.get()?.isShown == true }
     }
 
     private fun onPreDrawInternal() {

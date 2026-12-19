@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- COUI / AppMarket 深色页面背景：深蓝紫渐变 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="#161333"
+        android:centerColor="#0E0F17"
+        android:endColor="#131B33"
+        android:type="linear" />
+</shape>

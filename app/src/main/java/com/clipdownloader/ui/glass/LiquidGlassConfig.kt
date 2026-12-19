@@ -29,7 +29,7 @@ data class LiquidGlassConfig(
     val blurRadiusDp: Float = 18f,
     val tintColor: Int = Color.WHITE,
     val tintAlpha: Float = 0.60f,
-    val enableFringe: Boolean = true,
+    val enableFringe: Boolean = false,
     val fringeWidthDp: Float = 2.5f,
     val cornerRadiusPx: Float = 0f,
     val enableBackdropBlur: Boolean = true
@@ -45,7 +45,7 @@ data class LiquidGlassConfig(
             var cornerRadiusPx = defaultCornerRadiusDp * density
             var tintAlpha = defaultTintAlpha
             var blurRadiusDp = 18f
-            var enableFringe = true
+            var enableFringe = false
             var enableBackdropBlur = true
 
             if (attrs != null) {

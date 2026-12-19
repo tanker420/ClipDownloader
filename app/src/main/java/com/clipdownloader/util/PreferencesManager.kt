@@ -15,6 +15,45 @@ class PreferencesManager(context: Context) {
         prefs.edit().putInt("theme_mode", mode).apply()
     }
 
+    // === 外观与主题（对应 AppMarket 主题设置；均为纯 UI 设置，不影响业务数据） ===
+    // 0=跟随系统 1=浅色 2=深色，沿用 getThemeMode/setThemeMode
+
+    /** 纯黑（AMOLED）：深色模式下把页面底色/栏压成纯黑 */
+    fun isAmoledDark(): Boolean = prefs.getBoolean("ui_amoled_dark", false)
+    fun setAmoledDark(enabled: Boolean) {
+        prefs.edit().putBoolean("ui_amoled_dark", enabled).apply()
+    }
+
+    /** 材质模糊：为顶栏/底栏/玻璃组件启用实时背景模糊（默认开启，对应 AppMarket 模糊开关） */
+    fun isUiBlurEnabled(): Boolean = prefs.getBoolean("ui_enable_blur", true)
+    fun setUiBlurEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("ui_enable_blur", enabled).apply()
+    }
+
+    /** 悬浮底部栏：底部导航采用悬浮胶囊样式 */
+    fun isFloatingBottomBarEnabled(): Boolean = prefs.getBoolean("ui_floating_bottom_bar", true)
+    fun setFloatingBottomBarEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("ui_floating_bottom_bar", enabled).apply()
+    }
+
+    /** 底栏模糊：悬浮底栏单独开启背景模糊 */
+    fun isBottomBarBlurEnabled(): Boolean = prefs.getBoolean("ui_bottom_bar_blur", true)
+    fun setBottomBarBlurEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("ui_bottom_bar_blur", enabled).apply()
+    }
+
+    /** 主题色索引：0=默认蓝 #5B7CFF，其余见 UiTheme.ACCENT_OVERLAYS */
+    fun getUiAccent(): Int = prefs.getInt("ui_accent", 0)
+    fun setUiAccent(index: Int) {
+        prefs.edit().putInt("ui_accent", index.coerceIn(0, 6)).apply()
+    }
+
+    /** 页面缩放：0.8f ~ 1.1f，默认 1.0f */
+    fun getUiPageScale(): Float = prefs.getFloat("ui_page_scale", 1f).coerceIn(0.8f, 1.1f)
+    fun setUiPageScale(scale: Float) {
+        prefs.edit().putFloat("ui_page_scale", scale.coerceIn(0.8f, 1.1f)).apply()
+    }
+
     // === 按平台独立文件夹保存（开=平台/博主子文件夹，关=全部存根目录） ===
     fun isPlatformFoldersEnabled(): Boolean = prefs.getBoolean("platform_folder_enabled", true)
 

@@ -17,11 +17,18 @@ class LiquidGlassToolbar @JvmOverloads constructor(
 ) : MaterialToolbar(context, attrs, defStyleAttr) {
 
     private val painter = LiquidGlassPainter(this)
+    private val blurEnabled =
+        com.clipdownloader.util.PreferencesManager(context).isUiBlurEnabled()
+    // COUI 顶栏：磨砂模糊（由「材质模糊」开关控制）+ 纯白高光描边，不使用彩虹色散
     private val config = LiquidGlassConfig.read(
         context = context,
         attrs = attrs,
         defaultCornerRadiusDp = 0f,
-        defaultTintAlpha = 0.58f
+        defaultTintAlpha = if (blurEnabled) 0.58f else 0.88f
+    ).copy(
+        tintColor = androidx.core.content.ContextCompat.getColor(context, com.clipdownloader.R.color.coui_bar),
+        enableBackdropBlur = blurEnabled,
+        enableFringe = false
     )
     private var glassState: LiquidGlassState? = null
 
@@ -29,13 +36,14 @@ class LiquidGlassToolbar @JvmOverloads constructor(
         // 去掉 Toolbar 自带的不透明 surface 背景，由玻璃层接管
         setBackgroundColor(Color.TRANSPARENT)
         elevation = 0f
+        setTitleTextAppearance(context, com.clipdownloader.R.style.TextAppearance_ClipDownloader_ToolbarTitle)
     }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         val state = LiquidGlassState.get(this)
         glassState = state
-        state.register(this)
+        state.register(this, config.enableBackdropBlur)
     }
 
     override fun onDetachedFromWindow() {
@@ -48,7 +56,7 @@ class LiquidGlassToolbar @JvmOverloads constructor(
         if (LiquidGlassState.isCapturing) return
         val state = glassState ?: LiquidGlassState.get(this).also {
             glassState = it
-            it.register(this)
+            it.register(this, config.enableBackdropBlur)
         }
         painter.draw(canvas, state, config)
         super.draw(canvas)

@@ -9,31 +9,297 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="24dp">
+
+        <!-- 外观与主题分区（对应 AppMarket 主题设置） -->
+        <TextView
+            style="@style/CouSectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="外观与主题" />
+
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/row_theme_mode"
+                    style="@style/CouRowClickable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/CouRowTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="深色模式" />
+
+                        <TextView
+                            android:id="@+id/tv_theme_mode_value"
+                            style="@style/CouRowSummary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="跟随系统" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/CouRowArrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›" />
+
+                </LinearLayout>
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <LinearLayout
+                    android:id="@+id/row_accent_color"
+                    style="@style/CouRowClickable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/CouRowTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="主题色" />
+
+                        <TextView
+                            android:id="@+id/tv_accent_color_value"
+                            style="@style/CouRowSummary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="默认蓝" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/CouRowArrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›" />
+
+                </LinearLayout>
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <LinearLayout
+                    style="@style/CouRowSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/CouRowTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="纯黑（AMOLED）" />
+
+                        <TextView
+                            style="@style/CouRowSummary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="深色模式下将页面底色与系统栏压成纯黑，更省电" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switch_amoled"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <LinearLayout
+                    style="@style/CouRowSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/CouRowTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="材质模糊" />
+
+                        <TextView
+                            style="@style/CouRowSummary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="为顶栏、底栏启用实时背景模糊（Android 12+）" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switch_ui_blur"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <LinearLayout
+                    style="@style/CouRowSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/CouRowTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="悬浮底部栏" />
+
+                        <TextView
+                            style="@style/CouRowSummary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="底部导航改为 ColorOS 风格悬浮胶囊" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switch_floating_bottom_bar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <LinearLayout
+                    style="@style/CouRowSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/CouRowTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="底栏模糊" />
+
+                        <TextView
+                            style="@style/CouRowSummary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="悬浮底栏单独开启背景模糊（需同时开启材质模糊）" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switch_bottom_bar_blur"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <LinearLayout
+                    android:id="@+id/row_page_scale"
+                    style="@style/CouRowClickable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/CouRowTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="页面缩放" />
+
+                        <TextView
+                            android:id="@+id/tv_page_scale_value"
+                            style="@style/CouRowSummary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="100%" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/CouRowArrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 基础设置分区 -->
         <TextView
+            style="@style/CouSectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="基础设置"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginStart="4dp"
-            android:layout_marginBottom="8dp" />
+            android:text="基础设置" />
 
         <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:padding="0dp">
 
                 <!-- 自动读剪贴板 -->
                 <LinearLayout
@@ -70,60 +336,6 @@
                         android:id="@+id/switch_auto_clipboard"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
-
-                </LinearLayout>
-
-                <com.google.android.material.divider.MaterialDivider
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-                <!-- 主题切换 -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="主题"
-                        android:textSize="16sp"
-                        android:textColor="?attr/colorOnSurface"
-                        android:layout_marginBottom="8dp" />
-
-                    <com.google.android.material.button.MaterialButtonToggleGroup
-                        android:id="@+id/theme_toggle_group"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:singleSelection="true"
-                        app:selectionRequired="true">
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btn_theme_system"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="跟随系统"
-                            android:textSize="12sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btn_theme_light"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="浅色"
-                            android:textSize="12sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btn_theme_dark"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="深色"
-                            android:textSize="12sp" />
-
-                    </com.google.android.material.button.MaterialButtonToggleGroup>
 
                 </LinearLayout>
 
@@ -253,27 +465,23 @@
 
         <!-- 隐私与安全分区 -->
         <TextView
+            style="@style/CouSectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="隐私与安全"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginStart="4dp"
-            android:layout_marginBottom="8dp" />
+            android:text="隐私与安全" />
 
         <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:padding="0dp">
 
                 <!-- 应用私有空间存储 -->
                 <LinearLayout
@@ -596,27 +804,23 @@
 
         <!-- 权限管理分区 -->
         <TextView
+            style="@style/CouSectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="权限管理"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginStart="4dp"
-            android:layout_marginBottom="8dp" />
+            android:text="权限管理" />
 
         <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:padding="0dp">
 
                 <!-- 通知权限 -->
                 <LinearLayout
@@ -716,27 +920,23 @@
 
         <!-- 国内平台解析分区 -->
         <TextView
+            style="@style/CouSectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="国内平台解析"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginStart="4dp"
-            android:layout_marginBottom="8dp" />
+            android:text="国内平台解析" />
 
         <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:padding="0dp">
 
                 <!-- 首选解析通道：每个国内平台各一个下拉（本地解析 / iiiLab / 云端通道），代码动态生成 -->
                 <LinearLayout
@@ -794,7 +994,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="1dp">
 
             <LinearLayout
@@ -843,27 +1043,23 @@
 
         <!-- 国外平台解析分区（常驻） -->
         <TextView
+            style="@style/CouSectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="国外平台解析"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginStart="4dp"
-            android:layout_marginBottom="8dp" />
+            android:text="国外平台解析" />
 
         <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:padding="0dp">
 
                 <!-- 首选解析通道：每个海外平台各一个下拉（iiiLab / 云端通道；TikTok/YouTube 另有本地项），代码动态生成 -->
                 <LinearLayout
@@ -878,26 +1074,22 @@
 
         <!-- 平台文件夹分区 -->
         <TextView
+            style="@style/CouSectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="保存设置"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginStart="4dp"
-            android:layout_marginBottom="8dp" />
+            android:text="保存设置" />
 
         <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:padding="0dp">
 
                 <!-- 平台独立文件夹 -->
                 <LinearLayout
@@ -1149,20 +1341,15 @@
 
         <!-- 日志分区 -->
         <TextView
+            style="@style/CouSectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="日志"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginStart="4dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="8dp" />
+            android:text="日志" />
 
         <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="1dp">
 
             <LinearLayout

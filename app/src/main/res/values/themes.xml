@@ -1,19 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Base application theme - Material 3 (Material You) -->
+    <!-- COUI（ColorOS 17）风格基础主题：默认主色 / 中性色与 AppMarket 一致（seed #5B7CFF） -->
     <style name="Theme.ClipDownloader" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorPrimaryVariant">@color/primary_variant</item>
         <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
         <item name="colorSecondary">@color/secondary</item>
         <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
         <item name="android:colorBackground">@color/background</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+    </style>
+
+    <!-- 纯黑 AMOLED：仅把底层 / 状态栏 / 导航栏压成纯黑，卡片与浮层层次保留 -->
+    <style name="ThemeOverlay.ClipDownloader.Amoled" parent="">
+        <item name="android:colorBackground">#FF000000</item>
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+        <item name="android:windowBackground">#FF000000</item>
+    </style>
+
+    <!-- 主题色预设（对应 AppMarket 可自定义强调色） -->
+    <style name="ThemeOverlay.ClipDownloader.AccentMint" parent="">
+        <item name="colorPrimary">@color/accent_mint_primary</item>
+        <item name="colorPrimaryVariant">@color/accent_mint_primary</item>
+        <item name="colorOnPrimary">@color/accent_mint_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_mint_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_mint_on_container</item>
+        <item name="colorSecondary">@color/accent_mint_primary</item>
+        <item name="colorOnSecondary">@color/accent_mint_on_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_mint_container</item>
+        <item name="colorOnSecondaryContainer">@color/accent_mint_on_container</item>
+    </style>
+    <style name="ThemeOverlay.ClipDownloader.AccentSky" parent="">
+        <item name="colorPrimary">@color/accent_sky_primary</item>
+        <item name="colorPrimaryVariant">@color/accent_sky_primary</item>
+        <item name="colorOnPrimary">@color/accent_sky_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_sky_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_sky_on_container</item>
+        <item name="colorSecondary">@color/accent_sky_primary</item>
+        <item name="colorOnSecondary">@color/accent_sky_on_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_sky_container</item>
+        <item name="colorOnSecondaryContainer">@color/accent_sky_on_container</item>
+    </style>
+    <style name="ThemeOverlay.ClipDownloader.AccentViolet" parent="">
+        <item name="colorPrimary">@color/accent_violet_primary</item>
+        <item name="colorPrimaryVariant">@color/accent_violet_primary</item>
+        <item name="colorOnPrimary">@color/accent_violet_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_violet_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_violet_on_container</item>
+        <item name="colorSecondary">@color/accent_violet_primary</item>
+        <item name="colorOnSecondary">@color/accent_violet_on_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_violet_container</item>
+        <item name="colorOnSecondaryContainer">@color/accent_violet_on_container</item>
+    </style>
+    <style name="ThemeOverlay.ClipDownloader.AccentRose" parent="">
+        <item name="colorPrimary">@color/accent_rose_primary</item>
+        <item name="colorPrimaryVariant">@color/accent_rose_primary</item>
+        <item name="colorOnPrimary">@color/accent_rose_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_rose_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_rose_on_container</item>
+        <item name="colorSecondary">@color/accent_rose_primary</item>
+        <item name="colorOnSecondary">@color/accent_rose_on_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_rose_container</item>
+        <item name="colorOnSecondaryContainer">@color/accent_rose_on_container</item>
+    </style>
+    <style name="ThemeOverlay.ClipDownloader.AccentOrange" parent="">
+        <item name="colorPrimary">@color/accent_orange_primary</item>
+        <item name="colorPrimaryVariant">@color/accent_orange_primary</item>
+        <item name="colorOnPrimary">@color/accent_orange_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_orange_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_orange_on_container</item>
+        <item name="colorSecondary">@color/accent_orange_primary</item>
+        <item name="colorOnSecondary">@color/accent_orange_on_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_orange_container</item>
+        <item name="colorOnSecondaryContainer">@color/accent_orange_on_container</item>
+    </style>
+    <style name="ThemeOverlay.ClipDownloader.AccentRed" parent="">
+        <item name="colorPrimary">@color/accent_red_primary</item>
+        <item name="colorPrimaryVariant">@color/accent_red_primary</item>
+        <item name="colorOnPrimary">@color/accent_red_on_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_red_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_red_on_container</item>
+        <item name="colorSecondary">@color/accent_red_primary</item>
+        <item name="colorOnSecondary">@color/accent_red_on_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_red_container</item>
+        <item name="colorOnSecondaryContainer">@color/accent_red_on_container</item>
     </style>
 
     <!-- Translucent theme for transparent activities -->
@@ -23,6 +113,64 @@
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+
+    <!-- ==== COUI / AppMarket 风格样式 ==== -->
+    <!-- 设置页分组标题：小号灰色文字，左缩进 16dp（对应 AppMarket PreferenceCategory） -->
+    <style name="CouSectionTitle">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <style name="CouRowTitle">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="CouRowSummary">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:layout_marginTop">2dp</item>
+    </style>
+
+    <style name="CouRowArrow">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+
+    <style name="CouRowSwitch">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="CouRowClickable" parent="CouRowSwitch">
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- 顶栏标题字体：AppMarket / COUI 紧凑标题 -->
+    <style name="TextAppearance.ClipDownloader.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- COUI 卡片：24dp 圆角（供新增布局统一使用） -->
+    <style name="Widget.ClipDownloader.CouCard">
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
     </style>
 
 </resources>

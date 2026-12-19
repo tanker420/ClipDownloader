@@ -134,7 +134,12 @@ class WorkDetailActivity : AppCompatActivity() {
             finishDelete(paths, cDir, done)
         }
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.clipdownloader.ui.UiTheme.wrapBase(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        com.clipdownloader.ui.UiTheme.apply(this)
         super.onCreate(savedInstanceState)
         binding = ActivityWorkDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)

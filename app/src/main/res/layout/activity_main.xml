@@ -21,14 +21,11 @@
         android:stateListAnimator="@null"
         app:liftOnScroll="false">
 
-        <com.clipdownloader.ui.glass.LiquidGlassToolbar
+        <com.clipdownloader.ui.CouiTopBar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:title="剪贴板下载器"
-            app:titleTextColor="?attr/colorOnSurface"
-            app:lgTintAlpha="0.58"
-            style="@style/Widget.Material3.Toolbar.Surface" />
+            android:layout_height="100dp"
+            app:layout_scrollFlags="noScroll" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -82,17 +79,18 @@
 
     </FrameLayout>
 
-    <!-- 底部导航栏：悬浮液态玻璃胶囊 -->
+    <!-- 底部导航栏：COUI / AppMarket 风格（悬浮胶囊样式与模糊由设置中的外观开关控制） -->
     <com.clipdownloader.ui.glass.LiquidGlassBottomNavView
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="68dp"
         android:layout_gravity="bottom"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginBottom="10dp"
-        app:lgCornerRadius="28dp"
-        app:lgTintAlpha="0.58"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        app:itemIconSize="24dp"
+        app:itemPaddingTop="6dp"
+        app:itemPaddingBottom="6dp"
         app:menu="@menu/menu_bottom_nav"
         app:labelVisibilityMode="labeled"
         style="@style/Widget.Material3.BottomNavigationView" />

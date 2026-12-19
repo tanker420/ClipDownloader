@@ -67,7 +67,7 @@ internal class LiquidGlassPainter(private val view: View) {
             canvas.clipPath(clipPath)
             if (canSampleBackdrop) {
                 if (state.agslSupported && config.enableFringe) {
-                    ensurePainters(state)
+                    ensurePainters(state, needAgsl = true)
                     val painter = agslPainter
                     if (painter != null) {
                         drewBackdrop = try {
@@ -82,7 +82,7 @@ internal class LiquidGlassPainter(private val view: View) {
                     }
                 }
                 if (!drewBackdrop) {
-                    ensurePainters(state)
+                    ensurePainters(state, needAgsl = false)
                     val painter = blurPainter
                     if (painter != null) {
                         drewBackdrop = try {
@@ -98,8 +98,13 @@ internal class LiquidGlassPainter(private val view: View) {
             }
 
             if (!drewBackdrop) {
-                // 降级方案：提高染色不透明度，保证没有模糊时文字仍然清晰可读
-                val fallbackAlpha = (config.tintAlpha + 0.28f).coerceAtMost(0.92f)
+                // 降级/纯色卡片：如果本来就不要求背景模糊（如 COUI 卡片），直接用配置的染色不透明度；
+                // 如果是系统不支持模糊，则提高不透明度保证文字可读
+                val fallbackAlpha = if (!config.enableBackdropBlur) {
+                    config.tintAlpha
+                } else {
+                    (config.tintAlpha + 0.28f).coerceAtMost(0.92f)
+                }
                 fillPaint.shader = null
                 fillPaint.color = tintWithAlpha(config.tintColor, fallbackAlpha)
                 canvas.drawRect(0f, 0f, w, h, fillPaint)
@@ -111,8 +116,8 @@ internal class LiquidGlassPainter(private val view: View) {
         drawSheenAndRim(canvas, w, h, radius, config)
     }
 
-    private fun ensurePainters(state: LiquidGlassState) {
-        if (state.agslSupported && !agslUnavailable && agslPainter == null) {
+    private fun ensurePainters(state: LiquidGlassState, needAgsl: Boolean) {
+        if (needAgsl && state.agslSupported && !agslUnavailable && agslPainter == null) {
             agslPainter = try {
                 createAgslPainter()
             } catch (t: Throwable) {
@@ -162,7 +167,7 @@ internal class LiquidGlassPainter(private val view: View) {
         // 顶部菲涅尔高光：由白到透明的竖向渐变，模拟玻璃上缘的反光
         sheenPaint.shader = LinearGradient(
             0f, 0f, 0f, h * 0.62f,
-            Color.argb(46, 255, 255, 255),
+            Color.argb(28, 255, 255, 255),
             Color.TRANSPARENT,
             Shader.TileMode.CLAMP
         )
@@ -182,9 +187,10 @@ internal class LiquidGlassPainter(private val view: View) {
                 Shader.TileMode.CLAMP
             )
         } else {
+            // COUI 卡片/栏的细高光描边：左上亮、中部几乎透明、右下微亮，模拟材质边缘反光
             LinearGradient(
-                0f, 0f, 0f, h,
-                intArrayOf(0x66FFFFFF.toInt(), 0x1AFFFFFF.toInt(), 0x66FFFFFF.toInt()),
+                0f, 0f, w, h,
+                intArrayOf(0x4DFFFFFF.toInt(), 0x14FFFFFF.toInt(), 0x26FFFFFF.toInt()),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP
             )

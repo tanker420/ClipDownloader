@@ -220,7 +220,12 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.clipdownloader.ui.UiTheme.wrapBase(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        com.clipdownloader.ui.UiTheme.apply(this)
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -2049,26 +2054,80 @@ class MainActivity : AppCompatActivity() {
         }
         refreshRedownloadSwitches()
 
-        // 主题切换（跟随系统 / 浅色 / 深色）
-        val themeMode = prefs.getThemeMode()
-        (when (themeMode) {
-            1 -> s.btnThemeLight; 2 -> s.btnThemeDark; else -> s.btnThemeSystem
-        }).isChecked = true
-        fun setThemeModeChecked(mode: Int) {
-            s.btnThemeSystem.isChecked = mode == 0
-            s.btnThemeLight.isChecked = mode == 1
-            s.btnThemeDark.isChecked = mode == 2
+        // ===== 外观与主题（对应 AppMarket 主题设置；仅改 UI 展示，不影响业务数据） =====
+        // 深色模式：跟随系统 / 浅色 / 深色
+        val modeLabels = arrayOf("跟随系统", "浅色", "深色")
+        s.tvThemeModeValue.text = modeLabels[prefs.getThemeMode().coerceIn(0, 2)]
+        s.rowThemeMode.setOnClickListener {
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("深色模式")
+                .setSingleChoiceItems(modeLabels, prefs.getThemeMode().coerceIn(0, 2)) { dialog, which ->
+                    dialog.dismiss()
+                    prefs.setThemeMode(which)
+                    com.clipdownloader.App.applyTheme(which)
+                }
+                .show()
         }
-        s.themeToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (!isChecked) return@addOnButtonCheckedListener
-            val mode = when (checkedId) {
-                R.id.btn_theme_light -> 1
-                R.id.btn_theme_dark -> 2
-                else -> 0
-            }
-            prefs.setThemeMode(mode)
-            setThemeModeChecked(mode)
-            com.clipdownloader.App.applyTheme(mode)
+
+        // 主题色：与 AppMarket 一致的预设强调色（默认 #5B7CFF）
+        val accentNames = com.clipdownloader.ui.UiTheme.ACCENT_NAMES
+        s.tvAccentColorValue.text = accentNames[prefs.getUiAccent().coerceIn(0, accentNames.size - 1)]
+        s.rowAccentColor.setOnClickListener {
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("主题色")
+                .setSingleChoiceItems(accentNames, prefs.getUiAccent().coerceIn(0, accentNames.size - 1)) { dialog, which ->
+                    dialog.dismiss()
+                    prefs.setUiAccent(which)
+                    recreate()
+                }
+                .show()
+        }
+
+        // 纯黑（AMOLED）
+        s.switchAmoled.isChecked = prefs.isAmoledDark()
+        s.switchAmoled.setOnCheckedChangeListener { _, checked ->
+            prefs.setAmoledDark(checked)
+            recreate()
+        }
+
+        // 材质模糊：顶栏 / 底栏 / 玻璃组件实时背景模糊
+        s.switchUiBlur.isChecked = prefs.isUiBlurEnabled()
+        s.switchUiBlur.setOnCheckedChangeListener { _, checked ->
+            prefs.setUiBlurEnabled(checked)
+            recreate()
+        }
+
+        // 悬浮底部栏
+        s.switchFloatingBottomBar.isChecked = prefs.isFloatingBottomBarEnabled()
+        s.switchFloatingBottomBar.setOnCheckedChangeListener { _, checked ->
+            prefs.setFloatingBottomBarEnabled(checked)
+            recreate()
+        }
+
+        // 底栏模糊
+        s.switchBottomBarBlur.isChecked = prefs.isBottomBarBlurEnabled()
+        s.switchBottomBarBlur.setOnCheckedChangeListener { _, checked ->
+            prefs.setBottomBarBlurEnabled(checked)
+            recreate()
+        }
+
+        // 页面缩放：80% ~ 110%（对应 AppMarket pageScale）
+        val scaleOptions = floatArrayOf(0.8f, 0.9f, 1.0f, 1.1f)
+        val scaleLabels = arrayOf("80%", "90%", "100%", "110%")
+        val currentScale = prefs.getUiPageScale()
+        val currentScaleIndex = scaleOptions.indexOfFirst {
+            kotlin.math.abs(it - currentScale) < 0.001f
+        }.let { if (it >= 0) it else 2 }
+        s.tvPageScaleValue.text = "${(currentScale * 100).toInt()}%"
+        s.rowPageScale.setOnClickListener {
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("页面缩放")
+                .setSingleChoiceItems(scaleLabels, currentScaleIndex) { dialog, which ->
+                    dialog.dismiss()
+                    prefs.setUiPageScale(scaleOptions[which])
+                    recreate()
+                }
+                .show()
         }
 
         // 保存到平台独立文件夹

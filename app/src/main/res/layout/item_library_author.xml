@@ -22,7 +22,7 @@
         <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="40dp"
             android:layout_height="40dp"
-            app:cardCornerRadius="20dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="0dp"
             app:lgBackdrop="false">
 

@@ -22,12 +22,14 @@ class LiquidGlassCardView @JvmOverloads constructor(
 ) : MaterialCardView(context, attrs, defStyleAttr) {
 
     private val painter = LiquidGlassPainter(this)
+    // COUI / AppMarket 卡片：半透明表面 + 24dp 圆角 + 细高光描边；
+    // 不采集整屏快照（AppMarket 的卡片本身是半透明表面，不做背景模糊），保证列表滚动性能
     private val config = LiquidGlassConfig.read(
         context = context,
         attrs = attrs,
-        defaultCornerRadiusDp = 20f,
-        defaultTintAlpha = 0.60f
-    )
+        defaultCornerRadiusDp = 24f,
+        defaultTintAlpha = 0.78f
+    ).copy(enableBackdropBlur = false, enableFringe = false)
     private var glassState: LiquidGlassState? = null
 
     init {
@@ -41,7 +43,7 @@ class LiquidGlassCardView @JvmOverloads constructor(
         super.onAttachedToWindow()
         val state = LiquidGlassState.get(this)
         glassState = state
-        state.register(this)
+        state.register(this, false)
     }
 
     override fun onDetachedFromWindow() {
@@ -55,7 +57,7 @@ class LiquidGlassCardView @JvmOverloads constructor(
         if (LiquidGlassState.isCapturing) return
         val state = glassState ?: LiquidGlassState.get(this).also {
             glassState = it
-            it.register(this)
+            it.register(this, false)
         }
         painter.draw(canvas, state, config)
         super.draw(canvas)
