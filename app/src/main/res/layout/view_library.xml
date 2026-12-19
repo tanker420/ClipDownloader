@@ -12,7 +12,7 @@
         android:orientation="vertical">
 
         <!-- 顶部：统计 + 视图切换 + 搜索 -->
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="12dp"
@@ -177,7 +177,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 两种视图叠放，按切换显隐：卡片墙（全部 / 某位博主） 与 按博主列表 -->
         <FrameLayout

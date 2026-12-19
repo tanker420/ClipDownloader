@@ -11,7 +11,7 @@
         android:orientation="vertical">
 
         <!-- 统计条 -->
-        <com.google.android.material.card.MaterialCardView
+        <com.clipdownloader.ui.glass.LiquidGlassCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="12dp"
@@ -58,7 +58,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.clipdownloader.ui.glass.LiquidGlassCardView>
 
         <!-- 下载列表 -->
         <androidx.recyclerview.widget.RecyclerView
