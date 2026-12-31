@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 自动生成：FlClash 风格主题色板（8 预置色 x 4 色彩风格）。请勿手改 -->
 <resources>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P0S0">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P0S0" parent="">
         <item name="colorPrimary">@color/fl_p0s0_primary</item>
         <item name="colorOnPrimary">@color/fl_p0s0_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p0s0_primary_container</item>
@@ -32,7 +32,7 @@
         <item name="colorOutline">@color/fl_p0s0_outline</item>
         <item name="colorOutlineVariant">@color/fl_p0s0_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P0S1">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P0S1" parent="">
         <item name="colorPrimary">@color/fl_p0s1_primary</item>
         <item name="colorOnPrimary">@color/fl_p0s1_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p0s1_primary_container</item>
@@ -63,7 +63,7 @@
         <item name="colorOutline">@color/fl_p0s1_outline</item>
         <item name="colorOutlineVariant">@color/fl_p0s1_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P0S2">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P0S2" parent="">
         <item name="colorPrimary">@color/fl_p0s2_primary</item>
         <item name="colorOnPrimary">@color/fl_p0s2_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p0s2_primary_container</item>
@@ -94,7 +94,7 @@
         <item name="colorOutline">@color/fl_p0s2_outline</item>
         <item name="colorOutlineVariant">@color/fl_p0s2_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P0S3">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P0S3" parent="">
         <item name="colorPrimary">@color/fl_p0s3_primary</item>
         <item name="colorOnPrimary">@color/fl_p0s3_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p0s3_primary_container</item>
@@ -125,7 +125,7 @@
         <item name="colorOutline">@color/fl_p0s3_outline</item>
         <item name="colorOutlineVariant">@color/fl_p0s3_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P1S0">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P1S0" parent="">
         <item name="colorPrimary">@color/fl_p1s0_primary</item>
         <item name="colorOnPrimary">@color/fl_p1s0_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p1s0_primary_container</item>
@@ -156,7 +156,7 @@
         <item name="colorOutline">@color/fl_p1s0_outline</item>
         <item name="colorOutlineVariant">@color/fl_p1s0_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P1S1">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P1S1" parent="">
         <item name="colorPrimary">@color/fl_p1s1_primary</item>
         <item name="colorOnPrimary">@color/fl_p1s1_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p1s1_primary_container</item>
@@ -187,7 +187,7 @@
         <item name="colorOutline">@color/fl_p1s1_outline</item>
         <item name="colorOutlineVariant">@color/fl_p1s1_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P1S2">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P1S2" parent="">
         <item name="colorPrimary">@color/fl_p1s2_primary</item>
         <item name="colorOnPrimary">@color/fl_p1s2_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p1s2_primary_container</item>
@@ -218,7 +218,7 @@
         <item name="colorOutline">@color/fl_p1s2_outline</item>
         <item name="colorOutlineVariant">@color/fl_p1s2_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P1S3">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P1S3" parent="">
         <item name="colorPrimary">@color/fl_p1s3_primary</item>
         <item name="colorOnPrimary">@color/fl_p1s3_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p1s3_primary_container</item>
@@ -249,7 +249,7 @@
         <item name="colorOutline">@color/fl_p1s3_outline</item>
         <item name="colorOutlineVariant">@color/fl_p1s3_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P2S0">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P2S0" parent="">
         <item name="colorPrimary">@color/fl_p2s0_primary</item>
         <item name="colorOnPrimary">@color/fl_p2s0_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p2s0_primary_container</item>
@@ -280,7 +280,7 @@
         <item name="colorOutline">@color/fl_p2s0_outline</item>
         <item name="colorOutlineVariant">@color/fl_p2s0_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P2S1">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P2S1" parent="">
         <item name="colorPrimary">@color/fl_p2s1_primary</item>
         <item name="colorOnPrimary">@color/fl_p2s1_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p2s1_primary_container</item>
@@ -311,7 +311,7 @@
         <item name="colorOutline">@color/fl_p2s1_outline</item>
         <item name="colorOutlineVariant">@color/fl_p2s1_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P2S2">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P2S2" parent="">
         <item name="colorPrimary">@color/fl_p2s2_primary</item>
         <item name="colorOnPrimary">@color/fl_p2s2_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p2s2_primary_container</item>
@@ -342,7 +342,7 @@
         <item name="colorOutline">@color/fl_p2s2_outline</item>
         <item name="colorOutlineVariant">@color/fl_p2s2_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P2S3">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P2S3" parent="">
         <item name="colorPrimary">@color/fl_p2s3_primary</item>
         <item name="colorOnPrimary">@color/fl_p2s3_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p2s3_primary_container</item>
@@ -373,7 +373,7 @@
         <item name="colorOutline">@color/fl_p2s3_outline</item>
         <item name="colorOutlineVariant">@color/fl_p2s3_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P3S0">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P3S0" parent="">
         <item name="colorPrimary">@color/fl_p3s0_primary</item>
         <item name="colorOnPrimary">@color/fl_p3s0_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p3s0_primary_container</item>
@@ -404,7 +404,7 @@
         <item name="colorOutline">@color/fl_p3s0_outline</item>
         <item name="colorOutlineVariant">@color/fl_p3s0_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P3S1">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P3S1" parent="">
         <item name="colorPrimary">@color/fl_p3s1_primary</item>
         <item name="colorOnPrimary">@color/fl_p3s1_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p3s1_primary_container</item>
@@ -435,7 +435,7 @@
         <item name="colorOutline">@color/fl_p3s1_outline</item>
         <item name="colorOutlineVariant">@color/fl_p3s1_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P3S2">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P3S2" parent="">
         <item name="colorPrimary">@color/fl_p3s2_primary</item>
         <item name="colorOnPrimary">@color/fl_p3s2_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p3s2_primary_container</item>
@@ -466,7 +466,7 @@
         <item name="colorOutline">@color/fl_p3s2_outline</item>
         <item name="colorOutlineVariant">@color/fl_p3s2_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P3S3">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P3S3" parent="">
         <item name="colorPrimary">@color/fl_p3s3_primary</item>
         <item name="colorOnPrimary">@color/fl_p3s3_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p3s3_primary_container</item>
@@ -497,7 +497,7 @@
         <item name="colorOutline">@color/fl_p3s3_outline</item>
         <item name="colorOutlineVariant">@color/fl_p3s3_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P4S0">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P4S0" parent="">
         <item name="colorPrimary">@color/fl_p4s0_primary</item>
         <item name="colorOnPrimary">@color/fl_p4s0_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p4s0_primary_container</item>
@@ -528,7 +528,7 @@
         <item name="colorOutline">@color/fl_p4s0_outline</item>
         <item name="colorOutlineVariant">@color/fl_p4s0_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P4S1">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P4S1" parent="">
         <item name="colorPrimary">@color/fl_p4s1_primary</item>
         <item name="colorOnPrimary">@color/fl_p4s1_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p4s1_primary_container</item>
@@ -559,7 +559,7 @@
         <item name="colorOutline">@color/fl_p4s1_outline</item>
         <item name="colorOutlineVariant">@color/fl_p4s1_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P4S2">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P4S2" parent="">
         <item name="colorPrimary">@color/fl_p4s2_primary</item>
         <item name="colorOnPrimary">@color/fl_p4s2_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p4s2_primary_container</item>
@@ -590,7 +590,7 @@
         <item name="colorOutline">@color/fl_p4s2_outline</item>
         <item name="colorOutlineVariant">@color/fl_p4s2_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P4S3">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P4S3" parent="">
         <item name="colorPrimary">@color/fl_p4s3_primary</item>
         <item name="colorOnPrimary">@color/fl_p4s3_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p4s3_primary_container</item>
@@ -621,7 +621,7 @@
         <item name="colorOutline">@color/fl_p4s3_outline</item>
         <item name="colorOutlineVariant">@color/fl_p4s3_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P5S0">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P5S0" parent="">
         <item name="colorPrimary">@color/fl_p5s0_primary</item>
         <item name="colorOnPrimary">@color/fl_p5s0_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p5s0_primary_container</item>
@@ -652,7 +652,7 @@
         <item name="colorOutline">@color/fl_p5s0_outline</item>
         <item name="colorOutlineVariant">@color/fl_p5s0_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P5S1">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P5S1" parent="">
         <item name="colorPrimary">@color/fl_p5s1_primary</item>
         <item name="colorOnPrimary">@color/fl_p5s1_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p5s1_primary_container</item>
@@ -683,7 +683,7 @@
         <item name="colorOutline">@color/fl_p5s1_outline</item>
         <item name="colorOutlineVariant">@color/fl_p5s1_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P5S2">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P5S2" parent="">
         <item name="colorPrimary">@color/fl_p5s2_primary</item>
         <item name="colorOnPrimary">@color/fl_p5s2_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p5s2_primary_container</item>
@@ -714,7 +714,7 @@
         <item name="colorOutline">@color/fl_p5s2_outline</item>
         <item name="colorOutlineVariant">@color/fl_p5s2_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P5S3">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P5S3" parent="">
         <item name="colorPrimary">@color/fl_p5s3_primary</item>
         <item name="colorOnPrimary">@color/fl_p5s3_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p5s3_primary_container</item>
@@ -745,7 +745,7 @@
         <item name="colorOutline">@color/fl_p5s3_outline</item>
         <item name="colorOutlineVariant">@color/fl_p5s3_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P6S0">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P6S0" parent="">
         <item name="colorPrimary">@color/fl_p6s0_primary</item>
         <item name="colorOnPrimary">@color/fl_p6s0_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p6s0_primary_container</item>
@@ -776,7 +776,7 @@
         <item name="colorOutline">@color/fl_p6s0_outline</item>
         <item name="colorOutlineVariant">@color/fl_p6s0_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P6S1">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P6S1" parent="">
         <item name="colorPrimary">@color/fl_p6s1_primary</item>
         <item name="colorOnPrimary">@color/fl_p6s1_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p6s1_primary_container</item>
@@ -807,7 +807,7 @@
         <item name="colorOutline">@color/fl_p6s1_outline</item>
         <item name="colorOutlineVariant">@color/fl_p6s1_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P6S2">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P6S2" parent="">
         <item name="colorPrimary">@color/fl_p6s2_primary</item>
         <item name="colorOnPrimary">@color/fl_p6s2_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p6s2_primary_container</item>
@@ -838,7 +838,7 @@
         <item name="colorOutline">@color/fl_p6s2_outline</item>
         <item name="colorOutlineVariant">@color/fl_p6s2_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P6S3">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P6S3" parent="">
         <item name="colorPrimary">@color/fl_p6s3_primary</item>
         <item name="colorOnPrimary">@color/fl_p6s3_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p6s3_primary_container</item>
@@ -869,7 +869,7 @@
         <item name="colorOutline">@color/fl_p6s3_outline</item>
         <item name="colorOutlineVariant">@color/fl_p6s3_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P7S0">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P7S0" parent="">
         <item name="colorPrimary">@color/fl_p7s0_primary</item>
         <item name="colorOnPrimary">@color/fl_p7s0_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p7s0_primary_container</item>
@@ -900,7 +900,7 @@
         <item name="colorOutline">@color/fl_p7s0_outline</item>
         <item name="colorOutlineVariant">@color/fl_p7s0_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P7S1">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P7S1" parent="">
         <item name="colorPrimary">@color/fl_p7s1_primary</item>
         <item name="colorOnPrimary">@color/fl_p7s1_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p7s1_primary_container</item>
@@ -931,7 +931,7 @@
         <item name="colorOutline">@color/fl_p7s1_outline</item>
         <item name="colorOutlineVariant">@color/fl_p7s1_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P7S2">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P7S2" parent="">
         <item name="colorPrimary">@color/fl_p7s2_primary</item>
         <item name="colorOnPrimary">@color/fl_p7s2_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p7s2_primary_container</item>
@@ -962,7 +962,7 @@
         <item name="colorOutline">@color/fl_p7s2_outline</item>
         <item name="colorOutlineVariant">@color/fl_p7s2_outline_variant</item>
     </style>
-    <style name="ThemeOverlay.ClipDownloader.Palette.P7S3">
+    <style name="ThemeOverlay.ClipDownloader.Palette.P7S3" parent="">
         <item name="colorPrimary">@color/fl_p7s3_primary</item>
         <item name="colorOnPrimary">@color/fl_p7s3_on_primary</item>
         <item name="colorPrimaryContainer">@color/fl_p7s3_primary_container</item>

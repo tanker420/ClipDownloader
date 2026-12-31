@@ -19,7 +19,7 @@
     </style>
 
     <!-- 纯黑模式叠加层：在深色主题上把表面层级压到纯黑 -->
-    <style name="ThemeOverlay.ClipDownloader.PureBlack">
+    <style name="ThemeOverlay.ClipDownloader.PureBlack" parent="">
         <item name="colorSurface">@color/pure_black_card</item>
         <item name="colorSurfaceContainerLowest">@color/pure_black_page</item>
         <item name="colorSurfaceContainerLow">@color/pure_black_card</item>

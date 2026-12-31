@@ -35,7 +35,7 @@
     </style>
 
     <!-- 分组列表：整组一张卡片 -->
-    <style name="Fl.Group">
+    <style name="Fl.Group" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">vertical</item>
@@ -43,7 +43,7 @@
     </style>
 
     <!-- 列表行 -->
-    <style name="Fl.Row">
+    <style name="Fl.Row" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">horizontal</item>
@@ -56,13 +56,13 @@
         <item name="android:background">?attr/selectableItemBackground</item>
     </style>
 
-    <style name="Fl.Row.Clickable">
+    <style name="Fl.Row.Clickable" parent="Fl.Row">
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
     </style>
 
     <!-- 行内文字容器 -->
-    <style name="Fl.Row.Texts">
+    <style name="Fl.Row.Texts" parent="Fl.Row">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
@@ -70,7 +70,7 @@
     </style>
 
     <!-- 行尾取值 / 动作文字 -->
-    <style name="Fl.Row.Value">
+    <style name="Fl.Row.Value" parent="Fl.Row">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">15sp</item>
@@ -79,7 +79,7 @@
     </style>
 
     <!-- 分组标题 -->
-    <style name="Fl.SectionHeader">
+    <style name="Fl.SectionHeader" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:paddingStart">@dimen/fl_row_pad_h</item>
@@ -89,7 +89,7 @@
     </style>
 
     <!-- 前缀图标（填充图标开启时由代码加底板） -->
-    <style name="Fl.LeadingIcon">
+    <style name="Fl.LeadingIcon" parent="">
         <item name="android:layout_width">@dimen/fl_badge_size</item>
         <item name="android:layout_height">@dimen/fl_badge_size</item>
         <item name="android:layout_marginEnd">@dimen/fl_badge_gap</item>
