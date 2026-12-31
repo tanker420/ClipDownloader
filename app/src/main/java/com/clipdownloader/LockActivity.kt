@@ -12,6 +12,7 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import com.clipdownloader.databinding.ActivityLockBinding
 import com.clipdownloader.model.PrivacyLock
+import com.clipdownloader.util.AppearanceManager
 import com.clipdownloader.util.PreferencesManager
 import com.clipdownloader.util.PrivacyLockManager
 
@@ -32,8 +33,14 @@ class LockActivity : AppCompatActivity() {
     private var firstPinForConfirm: String? = null
     private var biometricPromptedOnce = false
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(AppearanceManager.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 外观：色板 / 纯黑必须在视图 inflate 之前叠加（AppCompat 在 onCreate 里会重设主题）
+        AppearanceManager.applyToActivity(this)
         binding = ActivityLockBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

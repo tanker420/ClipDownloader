@@ -10,6 +10,8 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -19,6 +21,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.clipdownloader.databinding.ActivityMainBinding
+import com.google.android.material.color.MaterialColors
 import com.clipdownloader.databinding.ItemPlatformChannelBinding
 import com.clipdownloader.download.CommentArchiveQueue
 import com.clipdownloader.download.DownloadManager
@@ -33,6 +36,7 @@ import com.clipdownloader.model.Platform
 import com.clipdownloader.model.SavedProfile
 import com.clipdownloader.model.SavedProfiles
 import java.io.File
+import com.clipdownloader.util.AppearanceManager
 import com.clipdownloader.util.DownloadRecordStore
 import com.clipdownloader.util.FileActions
 import com.clipdownloader.util.PreferencesManager
@@ -226,8 +230,14 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(AppearanceManager.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 外观：色板 / 纯黑必须在视图 inflate 之前叠加（AppCompat 在 onCreate 里会重设主题）
+        AppearanceManager.applyToActivity(this)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -306,11 +316,39 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showTab(view: View, title: String, subtitle: String) {
-        binding.viewHome.root.visibility = if (view === binding.viewHome.root) View.VISIBLE else View.GONE
-        binding.viewDownloads.root.visibility = if (view === binding.viewDownloads.root) View.VISIBLE else View.GONE
-        binding.viewProfile.root.visibility = if (view === binding.viewProfile.root) View.VISIBLE else View.GONE
-        binding.viewLibrary.root.visibility = if (view === binding.viewLibrary.root) View.VISIBLE else View.GONE
-        binding.viewSettings.root.visibility = if (view === binding.viewSettings.root) View.VISIBLE else View.GONE
+        val targets = listOf(
+            binding.viewHome.root,
+            binding.viewDownloads.root,
+            binding.viewProfile.root,
+            binding.viewLibrary.root,
+            binding.viewSettings.root
+        )
+        val incoming = view
+        val useSlide = prefs.getTabAnimation() == 1
+        targets.forEach { target ->
+            if (target === incoming) {
+                if (target.visibility != View.VISIBLE) {
+                    target.alpha = 0f
+                    target.visibility = View.VISIBLE
+                    if (useSlide) {
+                        target.translationX = dp(24f).toFloat()
+                        target.animate().alpha(1f).translationX(0f)
+                            .setDuration(220L)
+                            .setInterpolator(android.view.animation.DecelerateInterpolator())
+                            .start()
+                    } else {
+                        target.animate().alpha(1f)
+                            .setDuration(180L)
+                            .start()
+                    }
+                }
+            } else {
+                target.animate().cancel()
+                target.alpha = 1f
+                target.translationX = 0f
+                target.visibility = View.GONE
+            }
+        }
         binding.toolbar.title = title
         binding.toolbar.subtitle = subtitle
     }
@@ -2095,6 +2133,229 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // ==================== 外观设置（对齐 FlClash） ====================
+
+    /** 外观改动后重建界面让新主题生效（色板 / 纯黑 / 文字缩放都要在 inflate 前应用） */
+    private fun recreateForAppearance() {
+        recreate()
+    }
+
+    private fun setupAppearance() {
+        val s = binding.viewSettings
+        val am = com.clipdownloader.util.AppearanceManager
+
+        // ---- 主题色：跟随系统动态取色 + 8 个预置色 ----
+        fun buildSwatches() {
+            s.containerPrimaryColors.removeAllViews()
+            val size = dp(34f)
+            val margin = dp(8f)
+            val current = prefs.getPrimaryColor()
+
+            fun addSwatch(color: Int, label: String) {
+                val ctx = this
+                val holder = android.widget.FrameLayout(ctx)
+                val lp = android.widget.LinearLayout.LayoutParams(size, size)
+                lp.marginEnd = margin
+                holder.layoutParams = lp
+
+                val dot = View(ctx)
+                val dlp = android.widget.FrameLayout.LayoutParams(size, size)
+                dot.layoutParams = dlp
+                val bg = android.graphics.drawable.GradientDrawable()
+                bg.shape = android.graphics.drawable.GradientDrawable.OVAL
+                bg.setColor(if (color == am.COLOR_DYNAMIC) 0xFF8E8E93.toInt() else color)
+                if (color == current) {
+                    bg.setStroke(dp(3f), MaterialColors.getColor(ctx, com.google.android.material.R.attr.colorPrimary, 0xFFF44847.toInt()))
+                } else {
+                    bg.setStroke(dp(1f), 0x33000000)
+                }
+                dot.background = bg
+                holder.addView(dot)
+
+                if (color == am.COLOR_DYNAMIC) {
+                    val tv = TextView(ctx)
+                    tv.text = "自动"
+                    tv.textSize = 10f
+                    tv.gravity = android.view.Gravity.CENTER
+                    tv.setTextColor(android.graphics.Color.WHITE)
+                    val tlp = android.widget.FrameLayout.LayoutParams(size, size)
+                    tv.layoutParams = tlp
+                    holder.addView(tv)
+                }
+
+                holder.contentDescription = label
+                holder.setOnClickListener {
+                    if (prefs.getPrimaryColor() == color) return@setOnClickListener
+                    prefs.setPrimaryColor(color)
+                    buildSwatches()
+                    recreateForAppearance()
+                }
+                s.containerPrimaryColors.addView(holder)
+            }
+
+            addSwatch(am.COLOR_DYNAMIC, "跟随系统动态取色")
+            PreferencesManager.PRESET_PRIMARY_COLORS.forEachIndexed { i, c ->
+                addSwatch(c, "主题色 ${i + 1}")
+            }
+        }
+        buildSwatches()
+
+        // ---- 色彩风格 ----
+        fun refreshColorStyle() {
+            s.tvColorStyleValue.text = am.COLOR_STYLE_LABELS[prefs.getColorStyle()]
+        }
+        refreshColorStyle()
+        s.layoutColorStyle.setOnClickListener {
+            val cur = prefs.getColorStyle()
+            android.app.AlertDialog.Builder(this)
+                .setTitle("色彩风格")
+                .setSingleChoiceItems(am.COLOR_STYLE_LABELS, cur) { dialog, which ->
+                    prefs.setColorStyle(which)
+                    refreshColorStyle()
+                    dialog.dismiss()
+                    recreateForAppearance()
+                }
+                .setNegativeButton("取消", null)
+                .show()
+        }
+
+        // ---- 纯黑模式 ----
+        s.switchPureBlack.isChecked = prefs.isPureBlack()
+        s.switchPureBlack.setOnCheckedChangeListener { _, checked ->
+            if (checked == prefs.isPureBlack()) return@setOnCheckedChangeListener
+            prefs.setPureBlack(checked)
+            recreateForAppearance()
+        }
+
+        // ---- 悬浮导航栏 ----
+        s.switchFloatingNav.isChecked = prefs.isFloatingNavigationBar()
+        s.switchFloatingNav.setOnCheckedChangeListener { _, checked ->
+            prefs.setFloatingNavigationBar(checked)
+            applyNavigationBarStyle()
+        }
+
+        // ---- 标签页动画 ----
+        fun refreshTabAnimation() {
+            s.tvTabAnimationValue.text = am.TAB_ANIMATION_LABELS[prefs.getTabAnimation()]
+        }
+        refreshTabAnimation()
+        s.layoutTabAnimation.setOnClickListener {
+            val cur = prefs.getTabAnimation()
+            android.app.AlertDialog.Builder(this)
+                .setTitle("标签页动画")
+                .setSingleChoiceItems(am.TAB_ANIMATION_LABELS, cur) { dialog, which ->
+                    prefs.setTabAnimation(which)
+                    refreshTabAnimation()
+                    dialog.dismiss()
+                }
+                .setNegativeButton("取消", null)
+                .show()
+        }
+
+        // ---- 列表样式 ----
+        fun refreshListStyle() {
+            s.tvListStyleValue.text = am.LIST_STYLE_LABELS[prefs.getListStyle()]
+        }
+        refreshListStyle()
+        s.layoutListStyle.setOnClickListener {
+            val cur = prefs.getListStyle()
+            android.app.AlertDialog.Builder(this)
+                .setTitle("列表样式")
+                .setSingleChoiceItems(am.LIST_STYLE_LABELS, cur) { dialog, which ->
+                    prefs.setListStyle(which)
+                    refreshListStyle()
+                    dialog.dismiss()
+                    applyListAppearance()
+                }
+                .setNegativeButton("取消", null)
+                .show()
+        }
+
+        // ---- 填充前缀图标 ----
+        s.switchFilledIcons.isChecked = prefs.isFilledPrefixIcons()
+        s.switchFilledIcons.setOnCheckedChangeListener { _, checked ->
+            prefs.setFilledPrefixIcons(checked)
+            applyListAppearance()
+        }
+
+        // ---- 文字缩放 ----
+        fun refreshTextScale() {
+            val enabled = prefs.isTextScaleEnabled()
+            s.switchTextScale.isChecked = enabled
+            s.layoutTextScale.visibility = if (enabled) View.VISIBLE else View.GONE
+            val scale = prefs.getTextScale()
+            // Slider 要求取值落在 valueFrom + n*stepSize 上，否则会抛异常：先吸附到最近的档位
+            val snapped = (Math.round((scale - 0.8f) / 0.05f) * 0.05f + 0.8f).coerceIn(0.8f, 1.4f)
+            s.sliderTextScale.value = snapped
+            s.tvTextScaleValue.text = "${Math.round(scale * 100)}%"
+        }
+        refreshTextScale()
+        s.switchTextScale.setOnCheckedChangeListener { _, checked ->
+            prefs.setTextScaleEnabled(checked)
+            refreshTextScale()
+            recreateForAppearance()
+        }
+        s.sliderTextScale.addOnChangeListener { _, value, fromUser ->
+            if (!fromUser) return@addOnChangeListener
+            prefs.setTextScale(value)
+            s.tvTextScaleValue.text = "${Math.round(value * 100)}%"
+        }
+        s.sliderTextScale.addOnSliderTouchListener(object : com.google.android.material.slider.Slider.OnSliderTouchListener {
+            override fun onStartTrackingTouch(slider: com.google.android.material.slider.Slider) = Unit
+            override fun onStopTrackingTouch(slider: com.google.android.material.slider.Slider) {
+                recreateForAppearance()
+            }
+        })
+
+        // 首次进入时把外观套到界面上
+        applyNavigationBarStyle()
+        applyListAppearance()
+    }
+
+    /** 底部导航栏：悬浮（圆角胶囊 + 外边距）或停靠（贴底全宽） */
+    private fun applyNavigationBarStyle() {
+        val nav = binding.bottomNav
+        val floating = prefs.isFloatingNavigationBar()
+        val lp = nav.layoutParams
+        if (lp is ViewGroup.MarginLayoutParams) {
+            val m = if (floating) dp(16f) else 0
+            lp.leftMargin = m
+            lp.rightMargin = m
+            lp.bottomMargin = if (floating) dp(12f) else 0
+            nav.layoutParams = lp
+        }
+        nav.setBackgroundResource(if (floating) R.drawable.bg_fl_nav else 0)
+        nav.elevation = if (floating) dp(6f).toFloat() else 0f
+        binding.contentContainer.setPadding(
+            binding.contentContainer.paddingLeft,
+            binding.contentContainer.paddingTop,
+            binding.contentContainer.paddingRight,
+            dp(if (floating) 104f else 80f)
+        )
+    }
+
+    /** 给各页的分组列表套上 FlClash 外观（列表样式 + 填充前缀图标） */
+    private fun applyListAppearance() {
+        val segmented = prefs.getListStyle() == com.clipdownloader.util.FlListStyler.LIST_SEGMENTED
+        val filled = prefs.isFilledPrefixIcons()
+        val roots = listOf(
+            binding.viewSettings.root,
+            binding.viewHome.root,
+            binding.viewDownloads.root,
+            binding.viewProfile.root,
+            binding.viewLibrary.root
+        )
+        roots.forEach { root ->
+            com.clipdownloader.util.FlListStyler.apply(root, segmented, filled)
+            com.clipdownloader.util.FlListStyler.applyPrefixIcons(root, filled)
+        }
+    }
+
+    private fun dp(value: Float): Int =
+        android.util.TypedValue.applyDimension(
+            android.util.TypedValue.COMPLEX_UNIT_DIP, value, resources.displayMetrics
+        ).toInt()
+
     private fun setupSettings() {
         val s = binding.viewSettings
 
@@ -2388,6 +2649,10 @@ class MainActivity : AppCompatActivity() {
 
         // 版本号跟随构建版本（build.gradle versionName），不再写死
         s.tvAppVersion.text = "ClipDownloader v${BuildConfig.VERSION_NAME}"
+
+        // ==================== 外观（对齐 FlClash 主题页） ====================
+        setupAppearance()
+
 
         refreshPermissionStatus()
     }

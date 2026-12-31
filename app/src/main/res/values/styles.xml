@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- iOS Dynamic Type 字号阶梯（dp = pt） -->
+    <style name="Fl.Text.PageTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Fl.Text.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Fl.Text.Subtitle" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Fl.Text.SectionHeader" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Fl.Text.Caption" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- 分组列表：整组一张卡片 -->
+    <style name="Fl.Group">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_fl_group</item>
+    </style>
+
+    <!-- 列表行 -->
+    <style name="Fl.Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/fl_row_min_height</item>
+        <item name="android:paddingStart">@dimen/fl_row_pad_h</item>
+        <item name="android:paddingEnd">@dimen/fl_row_pad_h</item>
+        <item name="android:paddingTop">@dimen/fl_row_pad_v</item>
+        <item name="android:paddingBottom">@dimen/fl_row_pad_v</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="Fl.Row.Clickable">
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- 行内文字容器 -->
+    <style name="Fl.Row.Texts">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- 行尾取值 / 动作文字 -->
+    <style name="Fl.Row.Value">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- 分组标题 -->
+    <style name="Fl.SectionHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">@dimen/fl_row_pad_h</item>
+        <item name="android:paddingEnd">@dimen/fl_row_pad_h</item>
+        <item name="android:paddingBottom">@dimen/fl_header_gap</item>
+        <item name="android:textAppearance">@style/Fl.Text.SectionHeader</item>
+    </style>
+
+    <!-- 前缀图标（填充图标开启时由代码加底板） -->
+    <style name="Fl.LeadingIcon">
+        <item name="android:layout_width">@dimen/fl_badge_size</item>
+        <item name="android:layout_height">@dimen/fl_badge_size</item>
+        <item name="android:layout_marginEnd">@dimen/fl_badge_gap</item>
+        <item name="android:padding">6dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">?attr/colorPrimary</item>
+    </style>
+
+    <!-- 卡片 -->
+    <style name="Fl.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">@dimen/fl_card_radius</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- 按钮 -->
+    <style name="Fl.Button" parent="Widget.Material3.Button">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">18dp</item>
+    </style>
+
+    <style name="Fl.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">18dp</item>
+    </style>
+
+    <style name="Fl.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- 输入框 -->
+    <style name="Fl.Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+    </style>
+
+</resources>
