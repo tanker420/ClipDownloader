@@ -15,6 +15,88 @@ class PreferencesManager(context: Context) {
         prefs.edit().putInt("theme_mode", mode).apply()
     }
 
+    // ==================== 外观设置（对齐 FlClash 的 ThemeProps / AppSettingProps） ====================
+
+    /** 主题色种子（ARGB）。默认与 FlClash 一致：0xFFF44847。0 表示跟随系统动态取色 */
+    fun getPrimaryColor(): Int = readPref("appearance_primary_color", DEFAULT_PRIMARY_COLOR) {
+        prefs.getInt("appearance_primary_color", DEFAULT_PRIMARY_COLOR)
+    }
+
+    fun setPrimaryColor(color: Int) {
+        prefs.edit().putInt("appearance_primary_color", color).apply()
+    }
+
+    /** 色彩风格：0=鲜明 vivid 1=着色 tinted 2=柔和 soft 3=单色 monochrome */
+    fun getColorStyle(): Int = readPref("appearance_color_style", 0) {
+        prefs.getInt("appearance_color_style", 0)
+    }.coerceIn(0, 3)
+
+    fun setColorStyle(style: Int) {
+        prefs.edit().putInt("appearance_color_style", style.coerceIn(0, 3)).apply()
+    }
+
+    /** 纯黑模式（仅深色生效） */
+    fun isPureBlack(): Boolean = readPref("appearance_pure_black", false) {
+        prefs.getBoolean("appearance_pure_black", false)
+    }
+
+    fun setPureBlack(enabled: Boolean) {
+        prefs.edit().putBoolean("appearance_pure_black", enabled).apply()
+    }
+
+    /** 列表样式：0=分隔线 divided 1=分段卡片 segmented */
+    fun getListStyle(): Int = readPref("appearance_list_style", 0) {
+        prefs.getInt("appearance_list_style", 0)
+    }.coerceIn(0, 1)
+
+    fun setListStyle(style: Int) {
+        prefs.edit().putInt("appearance_list_style", style.coerceIn(0, 1)).apply()
+    }
+
+    /** 列表行前缀图标加底板 */
+    fun isFilledPrefixIcons(): Boolean = readPref("appearance_filled_prefix_icons", true) {
+        prefs.getBoolean("appearance_filled_prefix_icons", true)
+    }
+
+    fun setFilledPrefixIcons(enabled: Boolean) {
+        prefs.edit().putBoolean("appearance_filled_prefix_icons", enabled).apply()
+    }
+
+    /** 底部导航栏悬浮（默认开，与 FlClash 一致） */
+    fun isFloatingNavigationBar(): Boolean = readPref("appearance_floating_nav", true) {
+        prefs.getBoolean("appearance_floating_nav", true)
+    }
+
+    fun setFloatingNavigationBar(enabled: Boolean) {
+        prefs.edit().putBoolean("appearance_floating_nav", enabled).apply()
+    }
+
+    /** 标签页切换动画：0=淡入淡出 fade（默认） 1=滑动 slide */
+    fun getTabAnimation(): Int = readPref("appearance_tab_animation", 0) {
+        prefs.getInt("appearance_tab_animation", 0)
+    }.coerceIn(0, 1)
+
+    fun setTabAnimation(anim: Int) {
+        prefs.edit().putInt("appearance_tab_animation", anim.coerceIn(0, 1)).apply()
+    }
+
+    /** 文字缩放开关与倍率（0.8 ~ 1.4） */
+    fun isTextScaleEnabled(): Boolean = readPref("appearance_text_scale_enabled", false) {
+        prefs.getBoolean("appearance_text_scale_enabled", false)
+    }
+
+    fun setTextScaleEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("appearance_text_scale_enabled", enabled).apply()
+    }
+
+    fun getTextScale(): Float = readPref("appearance_text_scale", 1.0f) {
+        prefs.getFloat("appearance_text_scale", 1.0f)
+    }.coerceIn(0.8f, 1.4f)
+
+    fun setTextScale(scale: Float) {
+        prefs.edit().putFloat("appearance_text_scale", scale.coerceIn(0.8f, 1.4f)).apply()
+    }
+
     // === 按平台独立文件夹保存（开=平台/博主子文件夹，关=全部存根目录） ===
     fun isPlatformFoldersEnabled(): Boolean = prefs.getBoolean("platform_folder_enabled", true)
 
@@ -472,6 +554,21 @@ class PreferencesManager(context: Context) {
     companion object {
         const val KEY_CONSUMED_CLIPS = "consumed_clips"
         const val MAX_CONSUMED_CLIPS = 200
+
+        /** FlClash 默认主题色 */
+        const val DEFAULT_PRIMARY_COLOR = 0xFFF44847.toInt()
+
+        /** FlClash 预置的 8 个主题色 */
+        val PRESET_PRIMARY_COLORS = intArrayOf(
+            0xFFF44847.toInt(),
+            0xFF007AFF.toInt(),
+            0xFFCB30E0.toInt(),
+            0xFFFF2D55.toInt(),
+            0xFFFF8D28.toInt(),
+            0xFFFFCC00.toInt(),
+            0xFF34C759.toInt(),
+            0xFF8E8E93.toInt()
+        )
 
         /** 补齐速度：稳（固定慢速串行） */
         const val BACKFILL_SPEED_STEADY = 0

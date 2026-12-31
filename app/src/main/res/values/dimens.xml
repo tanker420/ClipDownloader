@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FlClash / prism_ui 的列表度量 -->
+    <dimen name="fl_page_margin">16dp</dimen>
+    <dimen name="fl_group_radius">26dp</dimen>
+    <dimen name="fl_row_radius">16dp</dimen>
+    <dimen name="fl_row_min_height">44dp</dimen>
+    <dimen name="fl_row_pad_v">14dp</dimen>
+    <dimen name="fl_row_pad_h">16dp</dimen>
+    <dimen name="fl_row_gap">12dp</dimen>
+    <dimen name="fl_section_gap">24dp</dimen>
+    <dimen name="fl_header_gap">8dp</dimen>
+    <dimen name="fl_badge_size">30dp</dimen>
+    <dimen name="fl_badge_glyph">18dp</dimen>
+    <dimen name="fl_badge_gap">12dp</dimen>
+    <dimen name="fl_badge_radius">9dp</dimen>
+    <dimen name="fl_card_radius">20dp</dimen>
+    <dimen name="fl_nav_height">68dp</dimen>
+    <dimen name="fl_nav_margin">16dp</dimen>
+    <dimen name="fl_nav_radius">30dp</dimen>
+    <dimen name="fl_nav_bottom">12dp</dimen>
+</resources>

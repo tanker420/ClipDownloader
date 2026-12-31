@@ -6,4 +6,7 @@
     <item name="tag_cover_failed" type="id" />
     <!-- 多图网格当前内容的签名：轮询刷新时内容没变就跳过整格重建 -->
     <item name="tag_grid_sig" type="id" />
+    <!-- FlClash 列表样式器：标记分组/行已加工，避免重复套样式 -->
+    <item name="fl_tag_group" type="id" />
+    <item name="fl_tag_row" type="id" />
 </resources>

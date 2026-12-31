@@ -1,22 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Base application theme - Material 3 (Material You) -->
+    <!-- Material You + FlClash 表面层级：页面用 surfaceContainer，卡片用 surface -->
     <style name="Theme.ClipDownloader" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryVariant">@color/primary_dark</item>
         <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorSecondary">@color/secondary</item>
         <item name="colorOnSecondary">@color/on_secondary</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/on_surface</item>
         <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorError">@color/error</item>
         <item name="android:colorBackground">@color/background</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 
-    <!-- Translucent theme for transparent activities -->
+    <!-- 纯黑模式叠加层：在深色主题上把表面层级压到纯黑 -->
+    <style name="ThemeOverlay.ClipDownloader.PureBlack" parent="">
+        <item name="colorSurface">@color/pure_black_card</item>
+        <item name="colorSurfaceContainerLowest">@color/pure_black_page</item>
+        <item name="colorSurfaceContainerLow">@color/pure_black_card</item>
+        <item name="colorSurfaceContainer">@color/pure_black_card</item>
+        <item name="colorSurfaceContainerHigh">@color/pure_black_block</item>
+        <item name="colorSurfaceContainerHighest">@color/pure_black_inset</item>
+        <item name="colorSurfaceVariant">@color/pure_black_block</item>
+        <item name="android:colorBackground">@color/pure_black_page</item>
+    </style>
+
     <style name="Theme.ClipDownloader.Translucent" parent="Theme.ClipDownloader">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowNoTitle">true</item>

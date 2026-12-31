@@ -1,25 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 主色 - 蓝色系 -->
-    <color name="primary">#1565C0</color>
-    <color name="primary_light">#5E92F3</color>
-    <color name="primary_dark">#003C8F</color>
+    <!-- 默认种子色：与 FlClash 一致的品牌红 -->
+    <color name="primary">#F44847</color>
+    <color name="primary_light">#FF7A79</color>
+    <color name="primary_dark">#C22F2E</color>
     <color name="on_primary">#FFFFFF</color>
 
-    <!-- 次要色 -->
-    <color name="secondary">#00897B</color>
+    <color name="secondary">#007AFF</color>
     <color name="on_secondary">#FFFFFF</color>
 
-    <!-- 背景 -->
-    <color name="background">#FAFAFA</color>
+    <color name="background">#F3EDF7</color>
     <color name="surface">#FFFFFF</color>
-    <color name="on_background">#1A1A1A</color>
-    <color name="on_surface">#1A1A1A</color>
-    <color name="on_surface_variant">#666666</color>
+    <color name="on_background">#1B1B1F</color>
+    <color name="on_surface">#1B1B1F</color>
+    <color name="on_surface_variant">#5F5F66</color>
 
-    <!-- 错误 -->
-    <color name="error">#D32F2F</color>
+    <color name="error">#D93025</color>
+    <color name="notification_bg">#F44847</color>
 
-    <!-- 通知图标背景 -->
-    <color name="notification_bg">#1565C0</color>
+    <!-- 纯黑模式（仅深色下叠加） -->
+    <color name="pure_black_page">#000000</color>
+    <color name="pure_black_card">#0B0B0C</color>
+    <color name="pure_black_block">#161617</color>
+    <color name="pure_black_inset">#222224</color>
 </resources>

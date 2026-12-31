@@ -6,6 +6,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
 import android.os.Bundle
+import com.clipdownloader.util.AppearanceManager
 import com.clipdownloader.util.LogFile
 import com.clipdownloader.util.PreferencesManager
 import java.lang.ref.WeakReference
@@ -58,15 +59,7 @@ class App : Application() {
         fun isForeground(): Boolean = startedActivities > 0
 
         /** 0=跟随系统 1=浅色 2=深色 */
-        @JvmStatic fun applyTheme(mode: Int) {
-        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
-            when (mode) {
-                1 -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
-                2 -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
-                else -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-            }
-        )
-        }
+        @JvmStatic fun applyTheme(mode: Int) = AppearanceManager.applyNightMode(mode)
     }
 
     private fun createNotificationChannels() {

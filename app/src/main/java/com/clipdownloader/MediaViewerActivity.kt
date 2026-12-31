@@ -18,6 +18,7 @@ import com.bumptech.glide.Glide
 import com.clipdownloader.databinding.ActivityMediaViewerBinding
 import com.clipdownloader.model.StorageVault
 import com.clipdownloader.model.WorkLayout
+import com.clipdownloader.util.AppearanceManager
 import com.clipdownloader.util.FileActions
 import com.clipdownloader.util.PreferencesManager
 import kotlinx.coroutines.Dispatchers
@@ -36,8 +37,14 @@ class MediaViewerActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMediaViewerBinding
     private lateinit var file: File
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(AppearanceManager.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 外观：色板 / 纯黑必须在视图 inflate 之前叠加（AppCompat 在 onCreate 里会重设主题）
+        AppearanceManager.applyToActivity(this)
         binding = ActivityMediaViewerBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

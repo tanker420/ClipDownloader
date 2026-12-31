@@ -34,6 +34,7 @@ import com.clipdownloader.model.Platform
 import com.clipdownloader.model.PublishTime
 import com.clipdownloader.model.WorkComments
 import com.clipdownloader.model.WorkLayout
+import com.clipdownloader.util.AppearanceManager
 import com.clipdownloader.util.DownloadRecordStore
 import com.clipdownloader.util.FileActions
 import com.clipdownloader.util.PreferencesManager
@@ -135,8 +136,14 @@ class WorkDetailActivity : AppCompatActivity() {
             finishDelete(paths, cDir, done)
         }
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(AppearanceManager.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 外观：色板 / 纯黑必须在视图 inflate 之前叠加（AppCompat 在 onCreate 里会重设主题）
+        AppearanceManager.applyToActivity(this)
         binding = ActivityWorkDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
