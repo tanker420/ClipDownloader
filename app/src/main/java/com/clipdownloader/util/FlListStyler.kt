@@ -92,7 +92,7 @@ object FlListStyler {
         card.setTag(R.id.fl_tag_group, true)
 
         val radius = dp(card.context, 26f)
-        card.radius = radius
+        card.radius = radius.toFloat()
         card.cardElevation = 0f
         card.strokeWidth = 0
         card.setCardBackgroundColor(
